@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お客様情報入力フォーム — wanoneclip TOKYO</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --main:#535d70;--main-light:#aab2c2;--main-lighter:#eef0f4;--main-dark:#3f4759;
+  --accent:#aa986b;
+  --ink:#1a1814;--ink2:#4a4640;--ink3:#8a8680;--line:#dcdfe4;--paper:#faf9f7;
+}
+body{font-family:'Noto Sans JP',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;}
+.ph{background:var(--main);color:#fff;padding:2.25rem 2rem 2rem;text-align:center;}
+.ph-sub{font-size:11px;letter-spacing:0.2em;color:rgba(255,255,255,0.65);margin-bottom:0.75rem;}
+.ph-title{font-size:1.15rem;font-weight:400;letter-spacing:0.18em;color:#fff;}
+.accent-bar{height:1px;background:var(--main-dark);}
+.progress-wrap{max-width:680px;margin:0 auto;padding:1.5rem 1.5rem 0;}
+.progress{display:flex;align-items:center;}
+.step{display:flex;align-items:center;gap:0.45rem;font-size:12px;color:var(--ink3);}
+.step.active{color:var(--accent);font-weight:500;}
+.step.done{color:var(--main);}
+.step-num{width:22px;height:22px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;background:#fff;flex-shrink:0;}
+.step.active .step-num{background:var(--accent);color:#fff;border-color:var(--accent);}
+.step.done .step-num{background:var(--main);color:#fff;border-color:var(--main);}
+.step-line{flex:1;height:0.5px;background:var(--line);margin:0 0.6rem;}
+.wrap{max-width:680px;margin:0 auto;padding:1.75rem 1.5rem 4rem;}
+.info-box{background:var(--main-lighter);border:0.5px solid var(--line);border-left:2px solid var(--main);padding:0.85rem 1rem;font-size:13px;color:var(--ink2);line-height:1.6;margin-bottom:2rem;border-radius:0 4px 4px 0;}
+.sec-label{font-size:11px;letter-spacing:0.2em;color:var(--main);display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;margin-top:2rem;font-weight:500;}
+.sec-label::after{content:'';flex:1;height:0.5px;background:var(--line);}
+.field{margin-bottom:1.25rem;}
+.field>label{display:block;font-size:13px;color:var(--ink2);margin-bottom:10px;font-weight:500;}
+.req{color:var(--main);margin-left:3px;}
+.note-txt{font-size:11px;color:var(--ink3);font-weight:300;margin-left:6px;}
+input[type=text],input[type=tel],input[type=date],input[type=number],select,textarea{
+  width:100%;border:0.5px solid var(--line);background:#fff;border-radius:4px;
+  padding:0.7rem 0.85rem;font-size:14px;color:var(--ink);font-family:'Noto Sans JP',sans-serif;transition:border-color 0.2s;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 3px rgba(119,106,94,0.1);}
+input[type=radio]:focus,input[type=checkbox]:focus{outline:none;box-shadow:none;}
+input[readonly]{background:var(--main-lighter);color:var(--main-dark);font-weight:500;border-color:var(--line);}
+textarea{min-height:160px;resize:vertical;line-height:1.6;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.75rem;}
+.row4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0.75rem;}
+.chips{display:flex;flex-wrap:wrap;gap:0.5rem;}
+.chip{display:inline-flex;align-items:center;padding:0.4rem 0.85rem;border:0.5px solid var(--line);border-radius:20px;font-size:13px;color:var(--ink2);background:#fff;cursor:pointer;transition:all 0.15s;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+.chip:has(input:checked){background:var(--main);border-color:var(--main-dark);color:#fff;}
+.chip input{display:none;}
+.sub-box{margin-top:0.75rem;background:var(--main-lighter);border:0.5px solid var(--main);border-radius:6px;padding:1rem;animation:fi 0.2s ease;}
+.sub-box-label{font-size:11px;letter-spacing:0.1em;color:var(--main);margin-bottom:0.6rem;font-weight:500;}
+@keyframes fi{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+.member-card{background:#fff;border:0.5px solid var(--line);border-radius:6px;padding:1rem;margin-bottom:0.75rem;animation:fi 0.2s ease;}
+.member-card-title{font-size:12px;font-weight:500;color:var(--main);margin-bottom:0.75rem;padding-bottom:0.5rem;border-bottom:0.5px solid var(--line);}
+.age-hint{display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.4rem;}
+.age-btn{font-size:11px;padding:0.25rem 0.6rem;border:0.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink3);cursor:pointer;transition:all 0.15s;}
+.age-btn:hover{border-color:var(--main);color:var(--main);}
+.btn-row{display:flex;gap:1rem;justify-content:center;padding-top:1.5rem;border-top:0.5px solid var(--line);margin-top:1.5rem;}
+.btn-primary{background:var(--main);color:#fff;border:none;padding:0.9rem 2.5rem;font-size:14px;letter-spacing:0.1em;border-radius:2px;cursor:pointer;transition:background 0.2s;font-family:'Noto Sans JP',sans-serif;}
+.btn-primary:hover{background:var(--main-dark);}
+.btn-primary.is-loading{position:relative;overflow:hidden;}
+.btn-primary.is-loading .loading-bar{position:absolute;left:0;bottom:0;height:3px;width:40%;background:rgba(255,255,255,0.85);animation:btn-bar-move 1.2s ease-in-out infinite;}
+@keyframes btn-bar-move{0%{left:-40%;}100%{left:100%;}}
+.btn-secondary{background:#fff;color:var(--main);border:0.5px solid var(--main);padding:0.9rem 1.75rem;font-size:14px;letter-spacing:0.05em;border-radius:2px;cursor:pointer;transition:all 0.2s;font-family:'Noto Sans JP',sans-serif;}
+.btn-secondary:hover{background:var(--main-lighter);}
+.page{display:none;}
+.page.active{display:block;}
+.page-title{font-size:1.1rem;font-weight:500;margin-bottom:0.4rem;color:var(--ink);}
+.page-desc{font-size:13px;color:var(--ink3);margin-bottom:1.75rem;line-height:1.6;}
+.option-card{display:flex;align-items:center;gap:1rem;background:#fff;border:0.5px solid var(--line);border-radius:8px;padding:1rem 1.25rem;cursor:pointer;transition:all 0.15s;margin-bottom:0.6rem;}
+.option-card:has(input:checked){background:var(--main-lighter);border-color:var(--main);}
+.option-card input[type=radio]{
+  appearance:none;-webkit-appearance:none;
+  width:20px;height:20px;min-width:20px;
+  border-radius:50%;
+  border:2px solid var(--line);
+  background:#fff;
+  flex-shrink:0;
+  margin:0;padding:0;
+  cursor:pointer;
+  transition:all 0.15s;
+}
+.option-card input[type=radio]:checked{border-color:var(--main);border-width:6px;}
+.option-card-label{font-size:14px;color:var(--ink);font-weight:500;line-height:20px;position:relative;top:-4px;margin-left:10px;user-select:none;-webkit-user-select:none;}
+.detail-info{font-size:12px;color:var(--ink3);line-height:1.8;padding:0.75rem 0.25rem;}
+.detail-info p{margin-bottom:0.5rem;}
+.detail-info p:last-child{margin-bottom:0;}
+.mood-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;}
+.mood-card{display:flex;align-items:center;gap:0.75rem;background:#fff;border:0.5px solid var(--line);border-radius:8px;padding:0.9rem 1.1rem;cursor:pointer;transition:all 0.15s;}
+.mood-card:has(input:checked){background:var(--main-lighter);border-color:var(--main);}
+.mood-card input[type=radio]{appearance:none;-webkit-appearance:none;width:18px;height:18px;min-width:18px;border-radius:50%;border:2px solid var(--line);background:#fff;flex-shrink:0;margin:0;padding:0;cursor:pointer;transition:all 0.15s;}
+.mood-card input[type=radio]:checked{border-color:var(--main);border-width:5px;}
+.mood-card span{font-size:14px;color:var(--ink);font-weight:500;position:relative;top:-1px;margin-left:10px;}
+.info-pink{background:#fdf5f0;border:0.5px solid var(--line);border-left:2px solid var(--main-light);border-radius:0 6px 6px 0;padding:1rem;font-size:13px;color:var(--ink2);line-height:1.8;margin-bottom:1.5rem;}
+
+.upload-box{display:block;border:1.5px dashed var(--line);border-radius:8px;padding:2rem 1rem;text-align:center;cursor:pointer;background:#fff;transition:border-color 0.2s;min-height:120px;}
+.upload-box:hover{border-color:var(--main);}
+.preview-grid{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.75rem;justify-content:center;}
+.preview-grid img{width:80px;height:80px;object-fit:cover;border-radius:6px;border:0.5px solid var(--line);}
+
+.costume-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;}
+.costume-card{background:#fff;border:0.5px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;transition:all 0.15s;position:relative;}
+.costume-card.selected{border-color:var(--main);border-width:2px;}
+.costume-card img{width:100%;height:100%;object-fit:cover;display:block;}
+.costume-card-body{padding:0.6rem 0.75rem 0.75rem;}
+.costume-card-name{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:0.25rem;}
+.costume-card-desc{font-size:11px;color:var(--ink3);line-height:1.5;}
+.costume-check{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,0.85);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:transparent;transition:all 0.15s;}
+.costume-card.selected .costume-check{background:var(--main);border-color:var(--main);color:#fff;}
+.costume-badge{position:absolute;top:8px;left:8px;width:22px;height:22px;border-radius:50%;background:var(--main);color:#fff;font-size:11px;font-weight:500;display:none;align-items:center;justify-content:center;}
+.costume-card.selected .costume-badge{display:flex;}
+.selected-chip{display:inline-flex;align-items:center;gap:0.4rem;padding:0.3rem 0.7rem;background:var(--main-lighter);border:0.5px solid var(--main);border-radius:20px;font-size:12px;color:var(--main-dark);}
+.selected-chip button{background:none;border:none;cursor:pointer;color:var(--main);font-size:13px;line-height:1;padding:0;}
+.done-wrap{max-width:680px;margin:0 auto;padding:4rem 1.5rem;text-align:center;}
+.done-icon{width:56px;height:56px;border:1.5px solid var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;font-size:22px;color:var(--accent);}
+.done-title{font-size:1.2rem;margin-bottom:0.75rem;letter-spacing:0.1em;}
+.done-msg{font-size:14px;color:var(--ink2);line-height:1.8;}
+.qty-btn{display:none;}
+@media(max-width:500px){
+  .row2,.row3,.row4{grid-template-columns:1fr;}
+  #visitor-count-row{grid-template-columns:1fr 1fr 1fr;}
+  #name-row,#kana-row,#date-time-row,#pref-city-row,.name-kana-pair{grid-template-columns:1fr 1fr;}
+  .dob-age-sex-row{grid-template-columns:1fr 1fr 1fr;gap:0.4rem;}
+  .dob-age-sex-row input,.dob-age-sex-row select{padding-left:0.4rem;padding-right:0.4rem;font-size:12px;}
+  .wrap{padding-left:1.75rem;padding-right:1.75rem;}
+  .progress-wrap{padding-left:1.75rem;padding-right:1.75rem;}
+  .qty-wrap{display:flex;align-items:center;gap:0.3rem;}
+  .qty-wrap input{flex:1 1 30px;min-width:30px;padding-left:0.3rem;padding-right:0.3rem;}
+  .qty-btn{display:flex;align-items:center;justify-content:center;width:24px;height:24px;flex-shrink:0;border:0.5px solid var(--line);border-radius:5px;background:#fff;color:var(--main);font-size:13px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+  .qty-btn:active{background:var(--main-lighter);}
+  #flower-type-chips{flex-wrap:nowrap;gap:0.5rem;}
+  #flower-type-chips .chip{flex:1;padding:0.6rem 0.4rem;font-size:12px;justify-content:center;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<div class="ph">
+  <div class="ph-sub">family photo studio &nbsp; wanoneclip TOKYO</div>
+  <div class="ph-title">お客様情報入力フォーム</div>
+</div>
+<div class="accent-bar"></div>
+
+<div class="progress-wrap" id="progress-wrap">
+  <div class="progress">
+    <div class="step active" id="prog-1"><span class="step-num">1</span><span>お客様情報</span></div>
+    <div class="step-line"></div>
+    <div class="step" id="prog-2"><span class="step-num">2</span><span>撮影のご希望</span></div>
+    <div class="step-line prog-dyn" id="prog-line-3" style="display:none;"></div>
+    <div class="step prog-dyn" id="prog-3" style="display:none;"><span class="step-num">3</span><span>お花の詳細</span></div>
+    <div class="step-line prog-dyn" id="prog-line-4" style="display:none;"></div>
+    <div class="step prog-dyn" id="prog-4" style="display:none;"><span class="step-num" id="prog-4-num">4</span><span>レンタル品について</span></div>
+    <div class="step-line"></div>
+    <div class="step" id="prog-last"><span class="step-num" id="prog-last-num">3</span><span>ご要望・ご質問</span></div>
+  </div>
+</div>
+
+<form id="f">
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<div class="wrap">
+  <div class="info-box">ご記入いただいた情報は撮影の準備・当日のご案内にのみ使用いたします。</div>
+
+  <div class="sec-label">代表者様情報</div>
+  <div class="row2" id="name-row">
+    <div class="field"><label>姓<span class="req">*</span></label><input type="text" id="sei" placeholder="山田" autocomplete="new-password"></div>
+    <div class="field"><label>名<span class="req">*</span></label><input type="text" id="mei" placeholder="花子" autocomplete="new-password"></div>
+  </div>
+  <div class="row2" id="kana-row">
+    <div class="field"><label>姓（ふりがな）<span class="req">*</span></label><input type="text" id="sei_kana" placeholder="やまだ" autocomplete="new-password"></div>
+    <div class="field"><label>名（ふりがな）<span class="req">*</span></label><input type="text" id="mei_kana" placeholder="はなこ" autocomplete="new-password"></div>
+  </div>
+  <div class="field"><label>電話番号<span class="req">*</span></label><input type="tel" id="tel-input" placeholder="09012345678" style="max-width:260px;" oninput="normalizeTel(this)" inputmode="numeric" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" pattern="[0-9]*"></div>
+  <div class="field"><label>郵便番号<span class="req">*</span></label><input type="text" id="postal_code" placeholder="1234567" style="max-width:200px;" inputmode="numeric" maxlength="8" oninput="handlePostalInput(this)" autocomplete="off"><span class="note-txt" style="display:block;margin-left:0;margin-top:6px;">ハイフンなしでOK・入力すると住所を自動入力します</span></div>
+  <div class="row2" id="pref-city-row">
+    <div class="field"><label>都道府県<span class="req">*</span></label>
+      <select id="prefecture">
+        <option value="">選択してください</option>
+        <option>北海道</option><option>青森県</option><option>岩手県</option><option>宮城県</option><option>秋田県</option>
+        <option>山形県</option><option>福島県</option><option>茨城県</option><option>栃木県</option><option>群馬県</option>
+        <option>埼玉県</option><option>千葉県</option><option>東京都</option><option>神奈川県</option><option>新潟県</option>
+        <option>富山県</option><option>石川県</option><option>福井県</option><option>山梨県</option><option>長野県</option>
+        <option>岐阜県</option><option>静岡県</option><option>愛知県</option><option>三重県</option><option>滋賀県</option>
+        <option>京都府</option><option>大阪府</option><option>兵庫県</option><option>奈良県</option><option>和歌山県</option>
+        <option>鳥取県</option><option>島根県</option><option>岡山県</option><option>広島県</option><option>山口県</option>
+        <option>徳島県</option><option>香川県</option><option>愛媛県</option><option>高知県</option><option>福岡県</option>
+        <option>佐賀県</option><option>長崎県</option><option>熊本県</option><option>大分県</option><option>宮崎県</option>
+        <option>鹿児島県</option><option>沖縄県</option>
+      </select>
+    </div>
+    <div class="field"><label>市区町村・町名<span class="req">*</span></label><input type="text" id="city_town" placeholder="○○市○○町"></div>
+  </div>
+  <div class="field"><label>番地・建物名<span class="req">*</span></label><input type="text" id="address_detail" placeholder="1-2-3 ○○ビル101"></div>
+  <div class="row2" id="date-time-row">
+    <div class="field"><label>ご予約日<span class="req">*</span></label><input type="date" id="booking_date"></div>
+    <div class="field" id="booking-time-field"><label>撮影時間</label>
+      <select id="booking_time">
+        <option value="">選択してください</option>
+        <option value="10:00">10:00</option>
+        <option value="10:15">10:15</option>
+        <option value="10:30">10:30</option>
+        <option value="10:45">10:45</option>
+        <option value="11:00">11:00</option>
+        <option value="11:15">11:15</option>
+        <option value="11:30">11:30</option>
+        <option value="11:45">11:45</option>
+        <option value="12:00">12:00</option>
+        <option value="12:15">12:15</option>
+        <option value="12:30">12:30</option>
+        <option value="12:45">12:45</option>
+        <option value="13:00">13:00</option>
+        <option value="13:15">13:15</option>
+        <option value="13:30">13:30</option>
+        <option value="13:45">13:45</option>
+        <option value="14:00">14:00</option>
+        <option value="14:15">14:15</option>
+        <option value="14:30">14:30</option>
+        <option value="14:45">14:45</option>
+        <option value="15:00">15:00</option>
+        <option value="15:15">15:15</option>
+        <option value="15:30">15:30</option>
+        <option value="15:45">15:45</option>
+        <option value="16:00">16:00</option>
+        <option value="16:15">16:15</option>
+        <option value="16:30">16:30</option>
+        <option value="16:45">16:45</option>
+        <option value="17:00">17:00</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="sec-label">撮影プラン</div>
+  <div class="field">
+    <label><span class="note-txt" style="margin-left:0;">複数可</span></label>
+    <div class="chips">
+      <label class="chip"><input type="checkbox" name="plan" value="pet_birthday"> ペットのバースデー</label>
+      <label class="chip"><input type="checkbox" name="plan" value="pet_welcome"> ペットのお迎え記念日</label>
+      <label class="chip"><input type="checkbox" name="plan" value="pet_other"> その他ペットの記念</label>
+      <label class="chip"><input type="checkbox" name="plan" value="baby"> ベビー・キッズ</label>
+      <label class="chip"><input type="checkbox" name="plan" value="maternity"> マタニティー</label>
+      <label class="chip"><input type="checkbox" name="plan" value="adult"> オトナ</label>
+      <label class="chip"><input type="checkbox" name="plan" value="753"> 七五三</label>
+      <label class="chip"><input type="checkbox" name="plan" value="other"> その他</label>
+    </div>
+    <div id="sub-baby" class="sub-box" style="display:none;">
+      <div class="sub-box-label">撮影プランの詳細を教えてください</div>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="baby_type"> 100日記念</label>
+        <label class="chip"><input type="checkbox" name="baby_type"> ハーフバースデー</label>
+        <label class="chip"><input type="checkbox" name="baby_type"> 1stバースデー</label>
+        <label class="chip"><input type="checkbox" name="baby_type"> 2ndバースデー</label>
+        <label class="chip"><input type="checkbox" name="baby_type"> 3歳以上バースデー</label>
+        <label class="chip"><input type="checkbox" name="baby_type"> 入園・入学記念</label>
+        <label class="chip"><input type="checkbox" name="baby_type"> 1/2成人式</label>
+        <label class="chip"><input type="checkbox" name="baby_type" id="baby_type_other" onchange="toggleOtherDetail('baby_type_other','baby-type-other-detail')"> その他</label>
+      </div>
+      <div id="baby-type-other-detail" class="sub-box" style="display:none;margin-top:0.6rem;">
+        <div class="sub-box-label">「その他」の内容を教えてください<span class="note-txt" style="margin-left:6px;">任意</span></div>
+        <input type="text" id="baby-type-other-input" placeholder="ご自由にお書きください">
+      </div>
+    </div>
+    <div id="sub-adult" class="sub-box" style="display:none;">
+      <div class="sub-box-label">撮影プランの詳細を教えてください</div>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="adult_type"> 結婚記念日</label>
+        <label class="chip"><input type="checkbox" name="adult_type"> カップル撮影</label>
+        <label class="chip"><input type="checkbox" name="adult_type"> 成人式</label>
+        <label class="chip"><input type="checkbox" name="adult_type" id="adult_type_other" onchange="toggleOtherDetail('adult_type_other','adult-type-other-detail')"> その他</label>
+      </div>
+      <div id="adult-type-other-detail" class="sub-box" style="display:none;margin-top:0.6rem;">
+        <div class="sub-box-label">「その他」の内容を教えてください<span class="note-txt" style="margin-left:6px;">任意</span></div>
+        <input type="text" id="adult-type-other-input" placeholder="ご自由にお書きください">
+      </div>
+    </div>
+    <div id="sub-pet-other" class="sub-box" style="display:none;">
+      <div class="sub-box-label">内容・理由を教えてください<span class="note-txt" style="margin-left:6px;">任意</span></div>
+      <input type="text" id="pet-other-input" placeholder="ご自由にお書きください">
+    </div>
+    <div id="sub-other" class="sub-box" style="display:none;">
+      <div class="sub-box-label">「その他」の内容を教えてください<span class="note-txt" style="margin-left:6px;">任意</span></div>
+      <input type="text" id="other-type-other-input" placeholder="ご自由にお書きください">
+    </div>
+  </div>
+
+  <div class="sec-label">ご来店人数</div>
+  <div class="row4" id="visitor-count-row">
+    <div class="field"><label style="font-size:11px;color:var(--ink3);">大人</label>
+      <div class="qty-wrap">
+        <button type="button" class="qty-btn" onclick="stepCount('cnt-adult',-1)">－</button>
+        <input type="number" id="cnt-adult" min="0" inputmode="numeric" onkeypress="return /[0-9]/.test(event.key)" value="1" style="text-align:center;">
+        <button type="button" class="qty-btn" onclick="stepCount('cnt-adult',1)">＋</button>
+      </div>
+    </div>
+    <div class="field"><label style="font-size:11px;color:var(--ink3);">こども（〜17歳）</label>
+      <div class="qty-wrap">
+        <button type="button" class="qty-btn" onclick="stepCount('cnt-child',-1)">－</button>
+        <input type="number" id="cnt-child" min="0" inputmode="numeric" onkeypress="return /[0-9]/.test(event.key)" value="0" style="text-align:center;">
+        <button type="button" class="qty-btn" onclick="stepCount('cnt-child',1)">＋</button>
+      </div>
+    </div>
+    <div class="field"><label style="font-size:11px;color:var(--ink3);">ペット</label>
+      <div class="qty-wrap">
+        <button type="button" class="qty-btn" onclick="stepCount('cnt-pet',-1)">－</button>
+        <input type="number" id="cnt-pet" min="0" inputmode="numeric" onkeypress="return /[0-9]/.test(event.key)" value="1" style="text-align:center;">
+        <button type="button" class="qty-btn" onclick="stepCount('cnt-pet',1)">＋</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="members-section"></div>
+
+  <div class="sec-label">SNS掲載可否<span class="req" style="font-size:11px;letter-spacing:0;margin-left:4px;">*</span></div>
+  <div class="field">
+    <div class="chips">
+      <label class="chip"><input type="radio" name="sns_ok" value="OK"> OK</label>
+      <label class="chip"><input type="radio" name="sns_ok" value="ペットとこどものみOK"> ペットとこどものみOK</label>
+      <label class="chip"><input type="radio" name="sns_ok" value="ペットのみOK"> ペットのみOK</label>
+      <label class="chip"><input type="radio" name="sns_ok" value="掲載NG"> 掲載NG</label>
+      <label class="chip"><input type="radio" name="sns_ok" value="当日判断"> 当日判断</label>
+      <label class="chip"><input type="radio" name="sns_ok" value="一部OK"> 一部OK</label>
+    </div>
+  </div>
+
+  <div class="sec-label">ご来店回数<span class="req" style="font-size:11px;letter-spacing:0;margin-left:4px;">*</span></div>
+  <div class="field">
+    <div class="chips">
+      <label class="chip"><input type="radio" name="visit_count" value="初めて"> 初めて</label>
+      <label class="chip"><input type="radio" name="visit_count" value="2回目"> 2回目</label>
+      <label class="chip"><input type="radio" name="visit_count" value="3回以上"> 3回以上</label>
+    </div>
+  </div>
+
+  <div class="sec-label">ご来店のきっかけ<span class="req" style="font-size:11px;letter-spacing:0;margin-left:4px;">*</span></div>
+  <div class="field">
+    <label><span class="note-txt" style="margin-left:0;">複数可</span></label>
+    <div class="chips">
+      <label class="chip"><input type="checkbox" name="source" value="iliy_past"> 過去wanoneclipにて撮影</label>
+      <label class="chip"><input type="checkbox" name="source" value="picniko"> 過去PICNIKOにて撮影（wedding）</label>
+      <label class="chip"><input type="checkbox" name="source" value="picniko_family"> 過去PICNIKOにて撮影（family）</label>
+      <label class="chip"><input type="checkbox" name="source" value="instagram_search"> Instagram検索</label>
+      <label class="chip"><input type="checkbox" name="source" value="instagram_ad"> Instagram広告・おすすめ</label>
+      <label class="chip"><input type="checkbox" name="source" value="threads"> Threads</label>
+      <label class="chip"><input type="checkbox" name="source" value="tiktok"> TikTok</label>
+      <label class="chip"><input type="checkbox" name="source" value="influencer" onchange="toggleInfluencer()"> インフルエンサーの投稿</label>
+      <label class="chip"><input type="checkbox" name="source" value="search"> ネット検索</label>
+      <label class="chip"><input type="checkbox" name="source" value="friend"> 知人の紹介</label>
+      <label class="chip"><input type="checkbox" name="source" value="other" onchange="toggleSourceOther()"> その他</label>
+    </div>
+    <div id="influencer-detail" class="sub-box" style="display:none;">
+      <div class="sub-box-label">ご予約のきっかけになったインフルエンサーさんを教えてください</div>
+      <input type="text" id="influencer-input" placeholder="アカウント名やお名前など">
+    </div>
+    <div id="source-other-detail" class="sub-box" style="display:none;">
+      <div class="sub-box-label">ご予約のきっかけを教えてください</div>
+      <input type="text" id="source-other-input" placeholder="ご自由にお書きください">
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button type="button" class="btn-primary" onclick="if(validatePage('page1'))activatePage('page2');else scrollToFirstError()">次へ　→</button>
+  </div>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<div class="wrap">
+  <div class="page-title">撮影のご希望</div>
+  <div class="page-desc">ご希望の項目を選択してください。</div>
+
+  <div class="field">
+    <div class="sec-label" style="margin-top:0;">フラワーオプション🌷<span class="req" style="font-size:12px;letter-spacing:0;">*</span></div>
+    <div class="detail-info">
+      <p>提携のフラワーショップ rih（リフ）にて、撮影用の花束をご注文いただけます。季節のお花をご家族それぞれに合わせてお作りいたします。</p>
+      <p>季節の花束：¥5,500（税込）　／　装花アレンジメント：¥16,500（税込）</p>
+      <p>※お花の内容は基本お任せとなります。<br>※お花の仕入れ等の関係で、1週間ほど前までにご予約ください。<br>※過去のサンプルはInstagramに掲載しております。<br>※生花や造花のお持ち込みはできかねますので、お花との撮影をご希望の場合はこちらの追加をお願いいたします。</p>
+    </div>
+    <label class="option-card" style="margin-top:2rem;"><input type="radio" name="flower" value="yes" onchange="updateFlow()"><span class="option-card-label">フラワーオプションを希望する</span></label>
+    <label class="option-card"><input type="radio" name="flower" value="no" onchange="updateFlow()"><span class="option-card-label">希望しない</span></label>
+  </div>
+
+  <div class="field" style="margin-top:2rem;">
+    <div class="sec-label">レンタル品のご希望👗<span class="req" style="font-size:12px;letter-spacing:0;">*</span></div>
+    <div class="detail-info" style="line-height:1.5;">
+      <p style="margin-bottom:0.2rem;">小物については無料でレンタルいただけます。</p>
+      <p style="margin-bottom:0.2rem;">衣装については、メインで撮影される方の1コーデ分を無料でレンタルいただけます。</p>
+      <p style="margin-bottom:0.2rem;">【1コーデ追加したい場合】別途¥3,300（税込）となります。</p>
+      <p style="margin-bottom:0;margin-top:0.6rem;">※お時間の都合上、お着替えは1回のみ（合計2着）とさせていただいております。</p>
+    </div>
+    <label class="option-card" style="margin-top:2rem;"><input type="radio" name="rental" value="yes" onchange="updateFlow()"><span class="option-card-label">レンタル品を利用する</span></label>
+    <label class="option-card"><input type="radio" name="rental" value="no" onchange="updateFlow()"><span class="option-card-label">利用しない</span></label>
+  </div>
+
+  <div class="btn-row">
+    <button type="button" class="btn-secondary" onclick="activatePage('page1')">← 戻る</button>
+    <button type="button" class="btn-primary" onclick="if(validatePage('page2'))goToNext('page2');else scrollToFirstError()">次へ　→</button>
+  </div>
+</div>
+</div>
+
+<!-- PAGE 3: 花束詳細 -->
+<div class="page" id="page3">
+<div class="wrap">
+  <div class="page-title">フラワーオプションの詳細</div>
+  <div class="detail-info" style="margin-bottom:1.75rem;line-height:1.5;">
+    <p style="margin-bottom:0.2rem;">お客様の雰囲気にあわせてお花をご用意いたします。</p>
+    <p style="margin-bottom:0.2rem;">※細かいお花のご指定・お色味のご希望はお受けできかねますのでご了承ください。</p>
+    <p style="margin-bottom:0;">※撮影日まで1週間を切っている場合、仕入れの都合上、ご用意が難しい場合もございます。</p>
+  </div>
+
+  <div class="field">
+    <label>種類<span class="req">*</span></label>
+    <div class="chips" id="flower-type-chips">
+      <label class="chip"><input type="radio" name="flower_type"> 季節の花束　<span style="font-size:11px;color:var(--ink3);">¥5,500（税込）</span></label>
+      <label class="chip"><input type="radio" name="flower_type"> 装花アレンジメント　<span style="font-size:11px;color:var(--ink3);">¥16,500（税込）</span></label>
+    </div>
+  </div>
+
+  <div class="field" style="margin-top:1.5rem;">
+    <label>ご希望の雰囲気<span class="req">*</span></label>
+    <div class="mood-grid">
+      <label class="mood-card"><input type="radio" name="flower_mood"><span>おまかせ</span></label>
+      <label class="mood-card"><input type="radio" name="flower_mood"><span>シンプル</span></label>
+      <label class="mood-card"><input type="radio" name="flower_mood"><span>ナチュラル</span></label>
+      <label class="mood-card"><input type="radio" name="flower_mood"><span>キュート</span></label>
+      <label class="mood-card"><input type="radio" name="flower_mood"><span>クール</span></label>
+    </div>
+  </div>
+
+  <div class="field" style="margin-top:1.5rem;">
+    <label>備考</label>
+    <textarea placeholder="ご自由にご記入ください" style="min-height:100px;"></textarea>
+  </div>
+  <div class="btn-row">
+    <button type="button" class="btn-secondary" onclick="activatePage('page2')">← 戻る</button>
+    <button type="button" class="btn-primary" onclick="if(validatePage('page3'))goToNext('page3');else scrollToFirstError()">次へ　→</button>
+  </div>
+</div>
+</div>
+
+
+<!-- PAGE 3b: 写真アップロード -->
+<div class="page" id="page3b">
+<div class="wrap">
+  <div class="page-title">写真のアップロード</div>
+  <div class="detail-info" style="margin-bottom:1.75rem;">
+    <p>ご家族の雰囲気に合わせたお花をご用意するために写真をお送りください。</p>
+  </div>
+
+  <div class="field">
+    <label>①撮影される方の普段の様子がわかる写真<span class="req">*</span><span class="note-txt">最大3枚</span></label>
+    <p style="font-size:12px;color:var(--ink3);margin-bottom:0.75rem;">できるだけ全身がわかる写真をご用意ください。</p>
+    <label class="upload-box" id="upload-box-1">
+      <input type="file" accept="image/*" multiple id="photo-person" onchange="handleFiles(this,'preview-1',3)" style="display:none;">
+      <div class="upload-inner" id="upload-inner-1">
+        <div style="font-size:2rem;margin-bottom:0.5rem;">🤳</div>
+        <div style="font-size:13px;color:var(--main);font-weight:500;margin-bottom:0.25rem;">タップして写真を選ぶ</div>
+        <div style="font-size:12px;color:var(--ink3);">最大3枚</div>
+      </div>
+      <div class="preview-grid" id="preview-1"></div>
+    </label>
+  </div>
+
+  <div class="field" style="margin-top:1.5rem;">
+    <label>②当日のお衣装の写真<span class="note-txt">最大2枚</span></label>
+    <p style="font-size:12px;color:var(--ink3);margin-bottom:0.75rem;">衣装が決まっている場合はお送りください。</p>
+    <label class="upload-box" id="upload-box-2">
+      <input type="file" accept="image/*" multiple id="photo-outfit" onchange="handleFiles(this,'preview-2',2)" style="display:none;">
+      <div class="upload-inner" id="upload-inner-2">
+        <div style="font-size:2rem;margin-bottom:0.5rem;">👗</div>
+        <div style="font-size:13px;color:var(--main);font-weight:500;margin-bottom:0.25rem;">タップして写真を選ぶ</div>
+        <div style="font-size:12px;color:var(--ink3);">最大2枚</div>
+      </div>
+      <div class="preview-grid" id="preview-2"></div>
+    </label>
+  </div>
+
+  <div class="btn-row">
+    <button type="button" class="btn-secondary" onclick="activatePage('page3')">← 戻る</button>
+    <button type="button" class="btn-primary" onclick="if(validatePage('page3b'))goToNext('page3b');else scrollToFirstError()">次へ　→</button>
+  </div>
+</div>
+</div>
+<!-- PAGE 4: レンタル品について -->
+<div class="page" id="page4">
+<div class="wrap">
+  <div class="page-title">衣装の選択</div>
+  <div class="detail-info" style="margin-bottom:1.5rem;line-height:1.7;">
+    <p>プラン内では1コーデ分を無料でレンタルいただけます。2コーデ目以降は別途¥3,300（税込）となります。</p>
+    <p>なお、お時間の都合上、お着替えは1回のみとさせていただいております。<br>（例：私服1着＋レンタル1着）<br>（例：レンタル1着＋レンタル1着（+¥3,300））</p>
+    <p>また、小物のレンタルをご希望の場合は当日スタッフまでお申し付けください。</p>
+  </div>
+
+  <div class="costume-grid" id="costume-grid"></div>
+
+  <div id="selected-summary" style="display:none;margin-top:2rem;">
+    <div style="font-size:13px;font-weight:500;color:var(--ink2);margin-bottom:0.85rem;">選択中の衣装（<span id="selected-count">0</span>着）</div>
+    <div id="selected-chips" style="display:flex;flex-wrap:wrap;gap:0.5rem;"></div>
+    <div id="rental-total" style="display:none;margin-top:1rem;font-size:13px;color:var(--main);font-weight:500;border-left:2px solid var(--line);padding-left:0.5rem;"></div>
+  </div>
+
+  <div class="btn-row">
+    <button type="button" class="btn-secondary" onclick="goToPrev('page4')">← 戻る</button>
+    <button type="button" class="btn-primary" onclick="goToNext('page4')">次へ　→</button>
+  </div>
+</div>
+</div>
+
+<!-- PAGE LAST -->
+<div class="page" id="page-last">
+<div class="wrap">
+  <div class="sec-label">ご要望・ご質問</div>
+  <div class="field">
+    <textarea id="memo-field" placeholder="撮影に関するご要望・ご質問等ございましたら、ご自由にお書きください。"></textarea>
+  </div>
+  <div class="btn-row">
+    <button type="button" class="btn-secondary" onclick="goToPrev('page-last')">← 戻る</button>
+    <button type="button" class="btn-primary" onclick="goToConfirm()">確認　→</button>
+  </div>
+</div>
+</div>
+
+<!-- PAGE CONFIRM -->
+<div class="page" id="page-confirm">
+<div class="wrap">
+  <div class="sec-label" style="margin-top:0;">入力内容の確認</div>
+  <div id="confirm-content" style="margin-bottom:1.5rem;"></div>
+  <p style="font-size:12px;color:var(--ink3);margin-bottom:1.5rem;line-height:1.7;text-align:center;">内容がよろしければ「送信」を押してください。</p>
+  <div class="btn-row" style="border-top:none;padding-top:0;">
+    <button type="button" class="btn-secondary" onclick="document.getElementById('progress-wrap').style.display='';activatePage('page-last')">← 戻る</button>
+    <button type="button" id="submit-btn" class="btn-primary" onclick="document.getElementById('f').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}))">送　信</button>
+  </div>
+</div>
+</div>
+
+</form>
+
+<div class="page" id="page-done">
+<div class="done-wrap">
+  <div class="done-icon">✓</div>
+  <div class="done-title">送信が完了しました</div>
+  <div class="done-msg">ご回答ありがとうございます。<br>撮影当日、お会いできることを楽しみにしております。</div>
+</div>
+</div>
+
+<script>
+// ===== Google Apps Script 連携設定 =====
+// ★フォーム送信・写真アップロード用：wanoneclip専用のWebアプリURL（デプロイ後に発行されたURLに書き換えてください）
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbwFOSueu8f6kj2FXqe2khVxXePwAiSRyq3HSsgXmKZDEhKw3HOLk7vmp5JtludJP7QxIA/exec';
+// ★衣装データ取得専用：iliy側の既存WebアプリURL（衣装はiliyから共通で引っ張るため、こちらは変更しない）
+const COSTUME_GAS_URL = 'https://script.google.com/macros/s/AKfycbxJzArnwbYBLJ8rLCPrNEBFgyvHzAZ6T8UMpcoRRG8PPgH-GdVfqRHJ95sQRPgZ71NrFg/exec';
+
+(function(){
+  const p=new URLSearchParams(location.search);
+  const s=function(id,key){const el=document.getElementById(id);if(el&&p.get(key)){el.value=p.get(key);el.readOnly=true;}};
+  s('sei','sei');s('mei','mei');s('sei_kana','sei_kana');s('mei_kana','mei_kana');s('booking_date','date');
+  // 時間パラメータがあり、選択肢（10:00〜17:00・30分刻み）に一致すれば自動選択
+  const timeVal=p.get('time');
+  if(timeVal){
+    const timeEl=document.getElementById('booking_time');
+    if(timeEl && [...timeEl.options].some(o=>o.value===timeVal)){
+      timeEl.value=timeVal;
+    }
+  }
+})();
+
+document.querySelectorAll('input[name="plan"]').forEach(function(r){
+  r.addEventListener('change',function(){
+    const babyChecked=document.querySelector('input[name="plan"][value="baby"]').checked;
+    const adultChecked=document.querySelector('input[name="plan"][value="adult"]').checked;
+    const petOtherChecked=document.querySelector('input[name="plan"][value="pet_other"]').checked;
+    const otherChecked=document.querySelector('input[name="plan"][value="other"]').checked;
+    document.getElementById('sub-baby').style.display=babyChecked?'block':'none';
+    document.getElementById('sub-adult').style.display=adultChecked?'block':'none';
+    document.getElementById('sub-pet-other').style.display=petOtherChecked?'block':'none';
+    document.getElementById('sub-other').style.display=otherChecked?'block':'none';
+  });
+});
+
+function toggleInfluencer(){
+  const checked=document.querySelector('input[name="source"][value="influencer"]')?.checked;
+  document.getElementById('influencer-detail').style.display=checked?'block':'none';
+}
+function toggleSourceOther(){
+  const checked=document.querySelector('input[name="source"][value="other"]')?.checked;
+  document.getElementById('source-other-detail').style.display=checked?'block':'none';
+}
+function toggleOtherDetail(checkboxId, detailId){
+  const checked=document.getElementById(checkboxId)?.checked;
+  const box=document.getElementById(detailId);
+  if(box) box.style.display=checked?'block':'none';
+}
+// 各撮影プランの「その他」で自由記述された内容をまとめて1つの文字列にする
+function getPlanOtherDetail(){
+  const parts=[];
+  const babyOther=document.getElementById('baby_type_other')?.checked;
+  const babyOtherTxt=document.getElementById('baby-type-other-input')?.value?.trim();
+  if(babyOther && babyOtherTxt) parts.push(`ベビー・キッズ：${babyOtherTxt}`);
+  const adultOther=document.getElementById('adult_type_other')?.checked;
+  const adultOtherTxt=document.getElementById('adult-type-other-input')?.value?.trim();
+  if(adultOther && adultOtherTxt) parts.push(`オトナ：${adultOtherTxt}`);
+  const petOtherChecked=document.querySelector('input[name="plan"][value="pet_other"]')?.checked;
+  const petOtherTxt=document.getElementById('pet-other-input')?.value?.trim();
+  if(petOtherChecked && petOtherTxt) parts.push(`その他ペットの記念：${petOtherTxt}`);
+  const otherChecked=document.querySelector('input[name="plan"][value="other"]')?.checked;
+  const otherTxt=document.getElementById('other-type-other-input')?.value?.trim();
+  if(otherChecked && otherTxt) parts.push(`その他：${otherTxt}`);
+  return parts.join('／');
+}
+// スマホ用：ご来店人数の＋－ボタン（PCは元々のプラスマイナス操作のまま）
+function stepCount(id, delta){
+  const el = document.getElementById(id);
+  if(!el) return;
+  const current = parseInt(el.value) || 0;
+  el.value = Math.max(0, current + delta);
+  el.dispatchEvent(new Event('input', {bubbles:true}));
+}
+function normalizeTel(el){
+  if(el.dataset.composing === '1') return;
+  el.value=el.value
+    .replace(/[０-９]/g,s=>String.fromCharCode(s.charCodeAt(0)-0xFEE0))
+    .replace(/[^0-9]/g,'');
+}
+// ===== 郵便番号→住所 自動入力 =====
+function handlePostalInput(el){
+  if(el.dataset.composing === '1') return;
+  el.value=el.value
+    .replace(/[０-９]/g,s=>String.fromCharCode(s.charCodeAt(0)-0xFEE0))
+    .replace(/[^0-9]/g,'')
+    .slice(0,7);
+  if(el.value.length===7) lookupAddressByPostalCode(el.value);
+}
+(function(){
+  var postalEl = document.getElementById('postal_code');
+  if(!postalEl) return;
+  postalEl.addEventListener('compositionstart', function(){ postalEl.dataset.composing = '1'; });
+  postalEl.addEventListener('compositionend', function(){
+    postalEl.dataset.composing = '0';
+    handlePostalInput(postalEl);
+  });
+  postalEl.addEventListener('keydown', function(e){
+    if(e.key === 'Enter') handlePostalInput(postalEl);
+  });
+})();
+async function lookupAddressByPostalCode(zip){
+  try{
+    const res=await fetch(`https://zipcloud.ibsnet.co.jp/api/search?zipcode=${zip}`);
+    const json=await res.json();
+    if(json.results && json.results[0]){
+      const r=json.results[0];
+      const prefEl=document.getElementById('prefecture');
+      const cityEl=document.getElementById('city_town');
+      if(prefEl) prefEl.value=r.address1;
+      if(cityEl) cityEl.value=(r.address2||'')+(r.address3||'');
+      // 続けて番地・建物名を入力してもらうため、そちらにフォーカスを移す
+      const detailEl=document.getElementById('address_detail');
+      if(detailEl) detailEl.focus();
+    }
+  }catch(e){
+    console.error('郵便番号からの住所自動入力に失敗:',e);
+  }
+}
+(function(){
+  var telEl = document.getElementById('tel-input');
+  if(!telEl) return;
+  telEl.addEventListener('compositionstart', function(){ telEl.dataset.composing = '1'; });
+  telEl.addEventListener('compositionend', function(){
+    telEl.dataset.composing = '0';
+    normalizeTel(telEl);
+  });
+  telEl.addEventListener('keydown', function(e){
+    // 数字以外のキー入力（IME変換確定のEnterなど）をできるだけ早く正規化
+    if(e.key === 'Enter') normalizeTel(telEl);
+  });
+})();
+
+// ── Validation ──
+function showError(el,msg){
+  el.style.borderColor='#c0392b';
+  const key=el.id||el.name||'_';
+  let err=el.parentNode.querySelector(`.v-err[data-for="${key}"]`);
+  if(!err){
+    err=document.createElement('p');
+    err.className='v-err';
+    err.dataset.for=key;
+    err.style.cssText='font-size:11px;color:#c0392b;margin-top:4px;';
+    el.parentNode.appendChild(err);
+  }
+  err.textContent=msg;
+}
+function clearError(el){
+  el.style.borderColor='';
+  const key=el.id||el.name||'_';
+  const err=el.parentNode.querySelector(`.v-err[data-for="${key}"]`);
+  if(err) err.remove();
+}
+function validatePage(pageId){
+  let ok=true;
+  if(pageId==='page1'){
+    // Text fields
+    [['sei','姓'],['mei','名'],['sei_kana','姓（ふりがな）'],['mei_kana','名（ふりがな）']].forEach(([id,label])=>{
+      const el=document.getElementById(id);
+      if(!el.value.trim()){showError(el,`${label}を入力してください`);ok=false;}else clearError(el);
+    });
+    // Tel
+    const tel=document.getElementById('tel-input');
+    if(!tel.value.trim()){showError(tel,'電話番号を入力してください');ok=false;}
+    else if(!/^[0-9]+$/.test(tel.value)){showError(tel,'数字のみで入力してください');ok=false;}
+    else clearError(tel);
+    // 住所（郵便番号・都道府県・市区町村番地）
+    [['postal_code','郵便番号'],['prefecture','都道府県'],['city_town','市区町村・町名'],['address_detail','番地・建物名']].forEach(([id,label])=>{
+      const el=document.getElementById(id);
+      if(!el.value.trim()){showError(el,`${label}を入力してください`);ok=false;}else clearError(el);
+    });
+    // Date
+    const dt=document.getElementById('booking_date');
+    if(!dt.value){showError(dt,'ご予約日を入力してください');ok=false;}else clearError(dt);
+    // Plan
+    if(!document.querySelector('input[name="plan"]:checked')){
+      const wrap=document.querySelector('input[name="plan"]').closest('.field');
+      let err=wrap.querySelector('.v-err-chips');
+      if(!err){err=document.createElement('p');err.className='v-err-chips';err.style.cssText='font-size:11px;color:#c0392b;margin-top:6px;';wrap.appendChild(err);}
+      err.textContent='撮影プランを選択してください';ok=false;
+    } else {
+      const e=document.querySelector('input[name="plan"]').closest('.field').querySelector('.v-err-chips');
+      if(e)e.remove();
+    }
+    // SNS掲載可否
+    if(!document.querySelector('input[name="sns_ok"]:checked')){
+      const wrap=document.querySelector('input[name="sns_ok"]').closest('.field');
+      let err=wrap.querySelector('.v-err-chips');
+      if(!err){err=document.createElement('p');err.className='v-err-chips';err.style.cssText='font-size:11px;color:#c0392b;margin-top:6px;';wrap.appendChild(err);}
+      err.textContent='SNS掲載可否を選択してください';ok=false;
+    } else {
+      const e=document.querySelector('input[name="sns_ok"]').closest('.field').querySelector('.v-err-chips');
+      if(e)e.remove();
+    }
+    // Visit count
+    if(!document.querySelector('input[name="visit_count"]:checked')){
+      const wrap=document.querySelector('input[name="visit_count"]').closest('.field');
+      let err=wrap.querySelector('.v-err-chips');
+      if(!err){err=document.createElement('p');err.className='v-err-chips';err.style.cssText='font-size:11px;color:#c0392b;margin-top:6px;';wrap.appendChild(err);}
+      err.textContent='ご来店回数を選択してください';ok=false;
+    } else {
+      const e=document.querySelector('input[name="visit_count"]').closest('.field').querySelector('.v-err-chips');
+      if(e)e.remove();
+    }
+    // Source (きっかけ) - at least one
+    if(!document.querySelector('input[name="source"]:checked')){
+      const wrap=document.querySelector('input[name="source"]').closest('.field');
+      let err=wrap.querySelector('.v-err-chips');
+      if(!err){err=document.createElement('p');err.className='v-err-chips';err.style.cssText='font-size:11px;color:#c0392b;margin-top:6px;';wrap.appendChild(err);}
+      err.textContent='ご来店のきっかけを選択してください';ok=false;
+    } else {
+      const e=document.querySelector('input[name="source"]').closest('.field').querySelector('.v-err-chips');
+      if(e)e.remove();
+    }
+    // Member fields - only validate if cards exist
+    const cards=document.querySelectorAll('.member-card');
+    cards.forEach(card=>{
+      card.querySelectorAll('input[type=text], input[type=date], select').forEach(el=>{
+        if(!el.id) return;
+        if(el.id.startsWith('age_')) return;
+        if(el.id.startsWith('hints_')) return;
+        if(el.id.startsWith('dob_')) return;
+        if(el.id.startsWith('pet_breed_')) return;
+        if(el.id.startsWith('pet_other_txt_')) return;
+        const lbl=el.closest('.field')?.querySelector('label')?.textContent?.replace('*','').trim()||'項目';
+        if(el.tagName==='SELECT'){
+          if(!el.value){showError(el,`${lbl}を選択してください`);ok=false;}else clearError(el);
+        } else {
+          if(!el.value.trim()){showError(el,`${lbl}を入力してください`);ok=false;}else clearError(el);
+        }
+      });
+      // Pet type radio
+      const petTypeRadios=card.querySelectorAll('input[type=radio][name^="pet_type_"]');
+      if(petTypeRadios.length>0){
+        const nm=petTypeRadios[0].name;
+        if(!document.querySelector(`input[name="${nm}"]:checked`)){
+          let wrap=card.querySelector('.chips');
+          let err=wrap?.nextElementSibling;
+          if(!err||!err.classList.contains('v-err')){
+            err=document.createElement('p');err.className='v-err';
+            err.style.cssText='font-size:11px;color:#c0392b;margin-top:4px;';
+            wrap?.parentNode.insertBefore(err,wrap.nextSibling);
+          }
+          err.textContent='動物種を選択してください';ok=false;
+        } else {
+          const wrap=card.querySelector('.chips');
+          const err=wrap?.nextElementSibling;
+          if(err&&err.classList.contains('v-err')) err.remove();
+        }
+      }
+    });
+  }
+  if(pageId==='page2'){
+    if(!document.querySelector('input[name="flower"]:checked')){
+      const wrap=document.querySelector('input[name="flower"]').closest('.field');
+      let err=wrap.querySelector('.v-err-chips');
+      if(!err){err=document.createElement('p');err.className='v-err-chips';err.style.cssText='font-size:11px;color:#c0392b;margin-top:6px;';wrap.appendChild(err);}
+      err.textContent='フラワーオプションを選択してください';ok=false;
+    } else {
+      const e=document.querySelector('input[name="flower"]').closest('.field').querySelector('.v-err-chips');
+      if(e)e.remove();
+    }
+    if(!document.querySelector('input[name="rental"]:checked')){
+      const wrap=document.querySelector('input[name="rental"]').closest('.field');
+      let err=wrap.querySelector('.v-err-chips');
+      if(!err){err=document.createElement('p');err.className='v-err-chips';err.style.cssText='font-size:11px;color:#c0392b;margin-top:6px;';wrap.appendChild(err);}
+      err.textContent='レンタル品のご希望を選択してください';ok=false;
+    } else {
+      const e=document.querySelector('input[name="rental"]').closest('.field').querySelector('.v-err-chips');
+      if(e)e.remove();
+    }
+  }
+  if(pageId==='page3b'){
+    const files=storedFiles[1]?.length||0;
+    if(files===0){
+      const box=document.getElementById('upload-box-1');
+      let err=box.parentNode.querySelector('.v-err[data-for="photo-person"]');
+      if(!err){
+        err=document.createElement('p');err.className='v-err';err.dataset.for='photo-person';
+        err.style.cssText='font-size:11px;color:#c0392b;margin-top:6px;';
+        box.parentNode.appendChild(err);
+      }
+      err.textContent='写真を1枚以上アップロードしてください';ok=false;
+    } else {
+      const err=document.querySelector('.v-err[data-for="photo-person"]');
+      if(err) err.remove();
+    }
+  }
+  if(pageId==='page3'){
+    if(!document.querySelector('input[name="flower_type"]:checked')){
+      const wrap=document.querySelector('input[name="flower_type"]').closest('.field');
+      let err=wrap.querySelector('.v-err-chips');
+      if(!err){err=document.createElement('p');err.className='v-err-chips';err.style.cssText='font-size:11px;color:#c0392b;margin-top:6px;';wrap.appendChild(err);}
+      err.textContent='種類を選択してください';ok=false;
+    } else {
+      const e=document.querySelector('input[name="flower_type"]').closest('.field').querySelector('.v-err-chips');
+      if(e)e.remove();
+    }
+    if(!document.querySelector('input[name="flower_mood"]:checked')){
+      const wrap=document.querySelector('input[name="flower_mood"]').closest('.field');
+      let err=wrap.querySelector('.v-err-chips');
+      if(!err){err=document.createElement('p');err.className='v-err-chips';err.style.cssText='font-size:11px;color:#c0392b;margin-top:6px;';wrap.appendChild(err);}
+      err.textContent='ご希望の雰囲気を選択してください';ok=false;
+    } else {
+      const e=document.querySelector('input[name="flower_mood"]').closest('.field').querySelector('.v-err-chips');
+      if(e)e.remove();
+    }
+  }
+  return ok;
+}
+
+function scrollToFirstError(){
+  const el=document.querySelector('.v-err, .v-err-chips');
+  if(el) el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function wantsFlower(){ return document.querySelector('input[name="flower"][value="yes"]')?.checked; }
+const _origAP=activatePage;
+function wantsRental(){ return document.querySelector('input[name="rental"][value="yes"]')?.checked; }
+
+function getFlow(){
+  const pages=['page1','page2'];
+  if(wantsFlower()){pages.push('page3');pages.push('page3b');}
+  if(wantsRental()) pages.push('page4');
+  pages.push('page-last');
+  return pages;
+}
+
+function updateFlow(){
+  const hf=wantsFlower(),hr=wantsRental();
+  document.getElementById('prog-3').style.display=hf?'flex':'none';
+  document.getElementById('prog-line-3').style.display=hf?'block':'none';
+  document.getElementById('prog-4').style.display=hr?'flex':'none';
+  document.getElementById('prog-line-4').style.display=hr?'block':'none';
+  const p4num=hf?4:3;
+  const el4=document.getElementById('prog-4-num');
+  if(el4) el4.textContent=p4num;
+  let n=3;if(hf)n++;if(hr)n++;
+  document.getElementById('prog-last-num').textContent=n;
+}
+
+function activatePage(pageId){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.getElementById(pageId).classList.add('active');
+  if(pageId==='page4') setTimeout(renderCostumes,10);
+  const flow=getFlow();
+  const idx=flow.indexOf(pageId);
+  const progMap={'page1':'prog-1','page2':'prog-2','page3':'prog-3','page3b':'prog-3','page4':'prog-4','page-last':'prog-last'};
+  ['prog-1','prog-2','prog-3','prog-4','prog-last'].forEach(function(pid){
+    const el=document.getElementById(pid);
+    if(el){el.classList.remove('active','done');}
+  });
+  flow.forEach(function(pid,i){
+    const el=document.getElementById(progMap[pid]);
+    if(!el) return;
+    if(i===idx){ el.classList.remove('done'); el.classList.add('active'); }
+    else if(i<idx && !el.classList.contains('active')) el.classList.add('done');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goToNext(currentId){
+  const flow=getFlow();
+  const idx=flow.indexOf(currentId);
+  if(idx>=0&&idx<flow.length-1) activatePage(flow[idx+1]);
+}
+function goToPrev(currentId){
+  const flow=getFlow();
+  const idx=flow.indexOf(currentId);
+  if(idx>0) activatePage(flow[idx-1]);
+}
+
+function calcAge(dob){
+  if(!dob) return '';
+  const b=new Date(dob),t=new Date();
+  let age=t.getFullYear()-b.getFullYear();
+  const m=t.getMonth()-b.getMonth();
+  if(m<0||(m===0&&t.getDate()<b.getDate())) age--;
+  if(age<0) return '';
+  if(age===0){
+    const months=(t.getFullYear()-b.getFullYear())*12+t.getMonth()-b.getMonth()-(t.getDate()<b.getDate()?1:0);
+    return Math.max(0,months)+'ヶ月';
+  }
+  return age+'歳';
+}
+function makeAgeHints(targetId,baseAge){
+  if(!baseAge) return '';
+  const hints=[];
+  if(baseAge.includes('ヶ月')){const n=parseInt(baseAge);for(let d=-1;d<=1;d++){const v=n+d;if(v>=0)hints.push(v+'ヶ月');}}
+  else{const n=parseInt(baseAge);for(let d=-1;d<=1;d++){const v=n+d;if(v>=0)hints.push(v+'歳');}}
+  return hints.map(h=>`<span class="age-btn" onclick="setAge('${targetId}','${h}')">${h}</span>`).join('');
+}
+function setAge(id,val){const el=document.getElementById(id);if(el)el.value=val;}
+function onDobChange(dobId,ageId,hintsId){
+  const age=calcAge(document.getElementById(dobId)?.value);
+  const ageEl=document.getElementById(ageId);
+  const hintsEl=document.getElementById(hintsId);
+  if(ageEl) ageEl.value=age;
+  if(hintsEl) hintsEl.innerHTML=makeAgeHints(ageId,age);
+}
+function togglePetOther(i){
+  const val=document.querySelector(`input[name="pet_type_${i}"]:checked`)?.value;
+  const el=document.getElementById(`pet-other-${i}`);
+  if(el) el.style.display=val==='other'?'block':'none';
+}
+const memberData={};
+function saveMember(key,val){memberData[key]=val;}
+function getMember(key){return memberData[key]||'';}
+
+function bindMemberSave(el,key){
+  el.addEventListener('input',function(){saveMember(key,this.value);});
+  el.addEventListener('change',function(){saveMember(key,this.value);});
+  const v=getMember(key);
+  if(v) el.value=v;
+}
+
+function renderMembers(){
+  const adults=Math.max(0,parseInt(document.getElementById('cnt-adult').value)||0);
+  const children=Math.max(0,parseInt(document.getElementById('cnt-child').value)||0);
+
+  const pets=Math.max(0,parseInt(document.getElementById('cnt-pet').value)||0);
+  const sec=document.getElementById('members-section');
+  let html='';
+  const otherAdults=adults>1?adults-1:0;
+  if(otherAdults>0){
+    html+='<div class="sec-label">代表者以外のご参加者<span class="req" style="font-size:11px;letter-spacing:0;margin-left:4px;">*</span></div>';
+    for(let i=0;i<otherAdults;i++){
+      html+=`<div class="member-card"><div class="member-card-title">ご家族 ${i+1}</div>
+        <div class="row2 name-kana-pair">
+          <div class="field"><label>お名前</label><input type="text" id="fam_name_${i}" placeholder="山田 太郎"></div>
+          <div class="field"><label>ふりがな</label><input type="text" id="fam_kana_${i}" placeholder="やまだ たろう"></div>
+        </div></div>`;
+    }
+  }
+  if(children>0){
+    html+='<div class="sec-label">お子さま情報<span class="req" style="font-size:11px;letter-spacing:0;margin-left:4px;">*</span></div>';
+    for(let i=0;i<children;i++){
+      const lbl=`こども ${i+1}`;
+      const ageId=`age_kid_${i}`,dobId=`dob_kid_${i}`,hintsId=`hints_kid_${i}`;
+      html+=`<div class="member-card"><div class="member-card-title">${lbl}</div>
+        <div class="row2 name-kana-pair">
+          <div class="field"><label>お名前</label><input type="text" id="kid_name_${i}" placeholder="山田 さくら"></div>
+          <div class="field"><label>ふりがな</label><input type="text" id="kid_kana_${i}" placeholder="やまだ さくら"></div>
+        </div>
+        <div class="row3 dob-age-sex-row">
+          <div class="field"><label>生年月日</label><input type="date" id="${dobId}" oninput="onDobChange('${dobId}','${ageId}','${hintsId}')"></div>
+          <div class="field"><label>年齢</label><input type="text" id="${ageId}" placeholder="例）3歳"><div class="age-hint" id="${hintsId}"></div></div>
+          <div class="field"><label>性別</label><select id="kid_sex_${i}"><option value="">選択</option><option>女の子</option><option>男の子</option><option>その他</option></select></div>
+        </div></div>`;
+    }
+  }
+  if(pets>0){
+    html+='<div class="sec-label">ペット情報<span class="req" style="font-size:11px;letter-spacing:0;margin-left:4px;">*</span></div>';
+    for(let i=0;i<pets;i++){
+      const ageId=`age_pet_${i}`,dobId=`dob_pet_${i}`,hintsId=`hints_pet_${i}`;
+      html+=`<div class="member-card"><div class="member-card-title">ペット ${i+1}</div>
+        <div class="field"><label>動物種</label><div class="chips">
+          <label class="chip"><input type="radio" name="pet_type_${i}" value="dog" onchange="togglePetOther(${i});saveMember('pet_type_${i}','dog')"> 犬</label>
+          <label class="chip"><input type="radio" name="pet_type_${i}" value="cat" onchange="togglePetOther(${i});saveMember('pet_type_${i}','cat')"> 猫</label>
+          <label class="chip"><input type="radio" name="pet_type_${i}" value="other" onchange="togglePetOther(${i});saveMember('pet_type_${i}','other')"> その他</label>
+        </div><div id="pet-other-${i}" style="display:none;margin-top:0.5rem;"><input type="text" id="pet_other_txt_${i}" placeholder="動物名を入力"></div></div>
+        <div class="row2 name-kana-pair">
+          <div class="field"><label>お名前</label><input type="text" id="pet_name_${i}" placeholder="ポチ"></div>
+          <div class="field"><label>犬種・猫種</label><input type="text" id="pet_breed_${i}" placeholder="トイプードル"></div>
+        </div>
+        <div class="row3 dob-age-sex-row">
+          <div class="field"><label>生年月日</label><input type="date" id="${dobId}" oninput="onDobChange('${dobId}','${ageId}','${hintsId}')"></div>
+          <div class="field"><label>年齢</label><input type="text" id="${ageId}" placeholder="例）3歳"><div class="age-hint" id="${hintsId}"></div></div>
+          <div class="field"><label>性別</label><select id="pet_sex_${i}"><option value="">選択</option><option>オス</option><option>メス</option></select></div>
+        </div></div>`;
+    }
+  }
+  sec.innerHTML=html;
+  // Restore saved values for all keyed inputs
+  ['fam_name_','fam_kana_','kid_name_','kid_kana_','dob_kid_','age_kid_','kid_sex_',
+   'pet_name_','pet_breed_','dob_pet_','age_pet_','pet_sex_','pet_other_txt_'].forEach(prefix=>{
+    for(let i=0;i<20;i++){
+      const el=document.getElementById(prefix+i);
+      if(el&&getMember(prefix+i)) el.value=getMember(prefix+i);
+      if(el) el.addEventListener('input',function(){saveMember(prefix+i,this.value);});
+      if(el) el.addEventListener('change',function(){saveMember(prefix+i,this.value);});
+    }
+  });
+  // Restore pet type radio and other field visibility
+  for(let i=0;i<20;i++){
+    const v=getMember('pet_type_'+i);
+    if(v){
+      const radio=document.querySelector(`input[name="pet_type_${i}"][value="${v}"]`);
+      if(radio){radio.checked=true;togglePetOther(i);}
+    }
+  }
+}
+['cnt-adult','cnt-child','cnt-pet'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',renderMembers);
+});
+renderMembers();
+const storedFiles={1:[],2:[]};
+function handleFiles(input, previewId, max){
+  const boxNum=previewId==='preview-1'?1:2;
+  const newFiles=Array.from(input.files);
+  storedFiles[boxNum]=[...storedFiles[boxNum],...newFiles].slice(0,max);
+  input.value=''; // reset so same file can be re-selected
+  renderPreviews(boxNum, previewId);
+}
+function renderPreviews(boxNum, previewId){
+  const preview=document.getElementById(previewId);
+  if(!preview) return;
+  preview.innerHTML='';
+  storedFiles[boxNum].forEach((file,idx)=>{
+    const wrap=document.createElement('div');
+    wrap.style.cssText='position:relative;display:inline-block;width:80px;height:80px;flex-shrink:0;';
+    const img=document.createElement('img');
+    img.style.cssText='width:80px;height:80px;object-fit:cover;border-radius:6px;border:0.5px solid var(--line);display:block;';
+    const del=document.createElement('button');
+    del.type='button';
+    del.textContent='×';
+    del.style.cssText='position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:#535d70;color:#fff;border:none;font-size:11px;cursor:pointer;line-height:18px;padding:0;';
+    del.onclick=(e)=>{e.preventDefault();storedFiles[boxNum].splice(idx,1);renderPreviews(boxNum,previewId);};
+    wrap.appendChild(img);
+    wrap.appendChild(del);
+    preview.appendChild(wrap);
+    const reader=new FileReader();
+    reader.onload=e=>{img.src=e.target.result;};
+    reader.readAsDataURL(file);
+  });
+}
+
+// 衣装データ: GASから取得
+let costumes=[];
+const selectedCostumes=new Set();
+
+function getAllCostumes(){ return costumes; }
+
+// ページロード時にバックグラウンドで先取得しておくPromise
+function _parseCostumes(json){
+  if((json.status==='ok' || json.success===true) && Array.isArray(json.data)){
+    return json.data.map(row=>({
+      id: row.id || row[0],
+      name: row.name || row[1],
+      desc: row.desc || row[2] || '',
+      imgs: Array.isArray(row.imgs) ? row.imgs : (()=>{ try{ return JSON.parse(row.imgs||row[3]||'[]'); }catch(e){ return []; } })()
+    })).filter(c=>c.id && c.name);
+  }
+  return null;
+}
+
+let _costumePromise = (async()=>{
+  try{
+    const r = await fetch(COSTUME_GAS_URL+'?action=getCostumes');
+    const json = await r.json();
+    const parsed = _parseCostumes(json);
+    if(parsed && parsed.length>0) costumes = parsed;
+  } catch(e){}
+})();
+
+async function renderCostumes(){
+  const grid=document.getElementById('costume-grid');
+  if(!grid) return;
+  if(costumes.length===0){
+    grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:2rem;font-size:13px;color:#8a8680;">読み込み中...</div>';
+    await _costumePromise;
+  }
+  if(costumes.length===0){
+    grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:2rem;font-size:13px;color:#9b3a3a;">衣装データを取得できませんでした</div>';
+    return;
+  }
+  grid.innerHTML='';
+  _drawCostumeCards(grid);
+}
+
+function _drawCostumeCards(grid){
+  costumes.forEach((item,i)=>{
+    const sel=selectedCostumes.has(item.id);
+    const order=sel?[...selectedCostumes].indexOf(item.id)+1:'';
+    const imgs=item.imgs||(item.img?[item.img]:[]);
+
+    const card=document.createElement('div');
+    card.className='costume-card'+(sel?' selected':'');
+
+    // Image slider
+    const sliderWrap=document.createElement('div');
+    sliderWrap.style.cssText='position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:#eef0f4;';
+
+    let current=0;
+    if(imgs.length>0){
+      const imgEl=document.createElement('img');
+      imgEl.src=imgs[0];
+      imgEl.alt=item.name;
+      imgEl.loading='lazy';
+      imgEl.style.cssText='width:100%;height:100%;object-fit:cover;display:block;';
+      sliderWrap.appendChild(imgEl);
+
+      if(imgs.length>1){
+        const prev=document.createElement('button');
+        prev.type='button';
+        prev.innerHTML='&#8249;';
+        prev.style.cssText='position:absolute;left:4px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.85);border:none;border-radius:50%;width:26px;height:26px;font-size:18px;cursor:pointer;line-height:1;padding:0;z-index:3;';
+        const next=document.createElement('button');
+        next.type='button';
+        next.innerHTML='&#8250;';
+        next.style.cssText='position:absolute;right:4px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.85);border:none;border-radius:50%;width:26px;height:26px;font-size:18px;cursor:pointer;line-height:1;padding:0;z-index:3;';
+        const dots=document.createElement('div');
+        dots.style.cssText='position:absolute;bottom:6px;left:50%;transform:translateX(-50%);display:flex;gap:4px;z-index:3;';
+        imgs.forEach((_,idx)=>{
+          const dot=document.createElement('div');
+          dot.style.cssText=`width:5px;height:5px;border-radius:50%;background:${idx===0?'#fff':'rgba(255,255,255,0.5)'};transition:background 0.2s;`;
+          dots.appendChild(dot);
+        });
+        const update=()=>{
+          imgEl.src=imgs[current];
+          dots.querySelectorAll('div').forEach((d,idx)=>d.style.background=idx===current?'#fff':'rgba(255,255,255,0.5)');
+        };
+        prev.onclick=e=>{e.preventDefault();e.stopPropagation();current=(current-1+imgs.length)%imgs.length;update();};
+        next.onclick=e=>{e.preventDefault();e.stopPropagation();current=(current+1)%imgs.length;update();};
+        sliderWrap.appendChild(prev);
+        sliderWrap.appendChild(next);
+        sliderWrap.appendChild(dots);
+      }
+    }
+
+    const badge=document.createElement('div');
+    badge.className='costume-badge';
+    badge.textContent=order;
+    const check=document.createElement('div');
+    check.className='costume-check';
+    check.textContent='✓';
+
+    sliderWrap.appendChild(badge);
+    sliderWrap.appendChild(check);
+
+    const body=document.createElement('div');
+    body.className='costume-card-body';
+    body.innerHTML=`<div class="costume-card-name">${item.name}</div><div class="costume-card-desc">${item.desc||''}</div>`;
+
+    card.appendChild(sliderWrap);
+    card.appendChild(body);
+    card.onclick=()=>toggleCostume(item.id);
+    grid.appendChild(card);
+  });
+}
+
+function toggleCostume(id){
+  if(selectedCostumes.has(id)) selectedCostumes.delete(id);
+  else selectedCostumes.add(id);
+  renderCostumeGrid();
+}
+
+// GASを再取得せず、既存のcostumesでグリッドだけ再描画
+function renderCostumeGrid(){
+  const grid=document.getElementById('costume-grid');
+  if(!grid) return;
+  grid.innerHTML='';
+  _drawCostumeCards(grid);
+  renderSelectedSummary();
+}
+
+function renderSelectedSummary(){
+  const summary=document.getElementById('selected-summary');
+  const count=document.getElementById('selected-count');
+  const chips=document.getElementById('selected-chips');
+  if(!summary) return;
+  if(selectedCostumes.size===0){
+    summary.style.display='none';
+    return;
+  }
+  summary.style.display='block';
+  count.textContent=selectedCostumes.size;
+  chips.innerHTML='';
+  let idx=0;
+  selectedCostumes.forEach(id=>{
+    const item=costumes.find(c=>c.id===id);
+    if(!item) return;
+    const extra=idx>0?' <span style="font-size:10px;color:var(--main);">+¥3,300</span>':'';
+    const chip=document.createElement('span');
+    chip.className='selected-chip';
+    chip.innerHTML=`${item.name}${extra}<button type="button" onclick="toggleCostume(${id})">×</button>`;
+    chips.appendChild(chip);
+    idx++;
+  });
+  const totalEl=document.getElementById('rental-total');
+  if(totalEl){
+    const extra=Math.max(0,selectedCostumes.size-1)*3300;
+    if(extra>0){
+      totalEl.textContent=`追加料金：¥${extra.toLocaleString()}（税込）`;
+      totalEl.style.display='block';
+    } else {
+      totalEl.style.display='none';
+    }
+  }
+}
+
+// Render costumes when page4 becomes active
+const origActivatePage=activatePage;
+function goToConfirm(){
+  const get = id => document.getElementById(id)?.value || '';
+  const radio = name => document.querySelector(`input[name="${name}"]:checked`)?.value || '';
+  const radioLabel = name => document.querySelector(`input[name="${name}"]:checked`)?.parentElement?.textContent?.trim() || '—';
+  const checks = name => Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(el=>el.parentElement.textContent.trim()).join('、') || '—';
+
+  const planMap={'baby':'ベビー・キッズ','maternity':'マタニティー','adult':'オトナ','753':'七五三','pet_birthday':'ペットのバースデー','pet_welcome':'ペットのお迎え記念日','pet_other':'その他ペットの記念','other':'その他'};
+  const planVals = Array.from(document.querySelectorAll('input[name="plan"]:checked')).map(el=>el.value);
+  const planLabels = planVals.map(v=>planMap[v]).filter(Boolean);
+  const babyTypes = checks('baby_type');
+  const adultTypes = checks('adult_type');
+  let planStr = planLabels.join('、') || '—';
+  if(planVals.includes('baby') && babyTypes!=='—') planStr += ` / ${babyTypes}`;
+  if(planVals.includes('adult') && adultTypes!=='—') planStr += ` / ${adultTypes}`;
+  const flowerYes = radio('flower')==='yes';
+  const rentalYes = radio('rental')==='yes';
+
+  const adults = parseInt(document.getElementById('cnt-adult')?.value||0);
+  const children = parseInt(document.getElementById('cnt-child')?.value||0);
+  const pets = parseInt(document.getElementById('cnt-pet')?.value||0);
+
+  const planOtherDetail=getPlanOtherDetail();
+  let rows = [
+    ['代表者', `${get('sei')} ${get('mei')}（${get('sei_kana')} ${get('mei_kana')}）`],
+    ['電話番号', document.querySelector('input[type=tel]')?.value||'—'],
+    ['ご住所', get('postal_code')&&get('prefecture')&&get('city_town')&&get('address_detail') ? `〒${get('postal_code')} ${get('prefecture')}${get('city_town')}${get('address_detail')}` : '—'],
+    ['ご予約日', get('booking_date')||'—'],
+    ...(document.getElementById('booking_time')?.value ? [['撮影時間', document.getElementById('booking_time').value]] : []),
+    ['撮影プラン', planStr],
+    ...(planOtherDetail ? [['プラン「その他」の内容', planOtherDetail]] : []),
+    ['来店人数', [adults>0?`大人 ${adults}名`:'', children>0?`こども ${children}名`:'', pets>0?`ペット ${pets}匹`:''].filter(Boolean).join('　')],
+    ['SNS掲載可否', radio('sns_ok')||'—'],
+    ['ご来店回数', radio('visit_count')||'—'],
+    ['ご来店のきっかけ', checks('source')],
+  ];
+
+  // インフルエンサー詳細
+  if(document.querySelector('input[name="source"][value="influencer"]')?.checked){
+    const v=get('influencer-input');
+    if(v) rows.push(['インフルエンサー', v]);
+  }
+  // その他詳細
+  if(document.querySelector('input[name="source"][value="other"]')?.checked){
+    const v=get('source-other-input');
+    if(v) rows.push(['きっかけ詳細', v]);
+  }
+
+  // 代表者以外のご家族
+  for(let i=0;i<adults-1;i++){
+    const name=get(`fam_name_${i}`)||'—';
+    const kana=get(`fam_kana_${i}`)||'—';
+    rows.push([`ご家族 ${i+1}`, `${name}（${kana}）`]);
+  }
+
+  // お子さま
+  for(let i=0;i<children;i++){
+    const name=get(`kid_name_${i}`)||'—';
+    const kana=get(`kid_kana_${i}`)||'—';
+    const dob=get(`dob_kid_${i}`)||'—';
+    const age=get(`age_kid_${i}`)||'—';
+    const sex=get(`kid_sex_${i}`)||'—';
+    rows.push([`こども ${i+1}`, `${name}（${kana}）　${dob}　${age}　${sex}`]);
+  }
+
+  // ペット
+  for(let i=0;i<pets;i++){
+    const name=get(`pet_name_${i}`)||'—';
+    const breed=get(`pet_breed_${i}`);
+    const type=radio(`pet_type_${i}`)==='dog'?'犬':radio(`pet_type_${i}`)==='cat'?'猫':get(`pet_other_txt_${i}`)||'その他';
+    const dob=get(`dob_pet_${i}`);
+    const age=get(`age_pet_${i}`);
+    const sex=get(`pet_sex_${i}`)||'—';
+    const detail=[type, breed, dob, age, sex].filter(Boolean).join('　');
+    rows.push([`ペット ${i+1}`, `${name}　${detail}`]);
+  }
+
+  rows.push(['フラワーオプション', flowerYes ? '希望する' : '希望しない']);
+  if(flowerYes){
+    const flowerType=radioLabel('flower_type');
+    const flowerMood=radioLabel('flower_mood');
+    rows.push(['お花の詳細', `${flowerType} / ${flowerMood}`]);
+    const flowerMemo=document.querySelector('#page3 textarea')?.value;
+    if(flowerMemo) rows.push(['フラワー備考', flowerMemo]);
+    const personFiles=storedFiles[1]?.length||0;
+    const outfitFiles=storedFiles[2]?.length||0;
+    if(personFiles>0) rows.push(['普段の写真', `${personFiles}枚アップ`]);
+    if(outfitFiles>0) rows.push(['お衣装の写真', `${outfitFiles}枚アップ`]);
+  }
+  rows.push(['レンタル品', rentalYes ? '利用する' : '利用しない']);
+  if(rentalYes){
+    if(selectedCostumes.size>0){
+      const names=[...selectedCostumes].map(id=>costumes.find(c=>c.id===id)?.name).filter(Boolean).join('、');
+      rows.push(['選択衣装', names]);
+    }
+    const rentalMemo=document.getElementById('rental-memo')?.value;
+    if(rentalMemo) rows.push(['レンタル備考', rentalMemo]);
+  }
+  rows.push(['ご要望・ご質問', get('memo-field')||'—']);
+
+  const html = `<table style="width:100%;border-collapse:collapse;font-size:12px;">` +
+    rows.map(([k,v])=>`<tr style="border-bottom:0.5px solid var(--line);">
+      <td style="padding:0.6rem 0.5rem 0.6rem 0;color:var(--ink3);white-space:nowrap;width:140px;vertical-align:top;">${k}</td>
+      <td style="padding:0.6rem 0;color:var(--ink2);line-height:1.5;">${v}</td>
+    </tr>`).join('') + `</table>`;
+
+  document.getElementById('confirm-content').innerHTML = html;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-confirm').classList.add('active');
+  document.getElementById('progress-wrap').style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ===== GAS送信ヘルパー =====
+function submitToGAS(response){
+  const payload = Object.assign({}, response);
+  payload.token = payload._token;
+  return fetch(GAS_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ action: 'submitForm', payload: payload })
+  }).then(function(res){ return res.json ? res.json() : res; }).catch(function(err){
+    console.error('submitToGAS failed:', err);
+  });
+}
+
+// 画像を長辺1920px・JPEG品質0.85程度に圧縮してから送る（送信時間短縮のため）
+function compressImageFile(file, maxDim, quality){
+  maxDim = maxDim || 1920;
+  quality = quality || 0.85;
+  return new Promise(function(resolve){
+    const objUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = function(){
+      let w = img.naturalWidth, h = img.naturalHeight;
+      if (w > maxDim || h > maxDim) {
+        if (w >= h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+        else { w = Math.round(w * (maxDim / h)); h = maxDim; }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(objUrl);
+      const dataUrl = canvas.toDataURL('image/jpeg', quality);
+      resolve(dataUrl.split(',')[1]);
+    };
+    img.onerror = function(){
+      // 万一デコードに失敗したら、圧縮せず元ファイルをそのまま使う
+      URL.revokeObjectURL(objUrl);
+      fileToBase64(file).then(resolve);
+    };
+    img.src = objUrl;
+  });
+}
+
+function fileToBase64(file){
+  return new Promise(function(resolve, reject){
+    const reader = new FileReader();
+    reader.onload = function(){
+      const result = reader.result;
+      const base64 = result.split(',')[1];
+      resolve(base64);
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+// 同じ種類（本人写真／衣装写真）の画像は、圧縮してから「まとめて1回」のリクエストで送る
+function uploadPhotosToGAS(token, boxNum, kind){
+  const files = storedFiles[boxNum] || [];
+  if(!files.length) return Promise.resolve();
+
+  return Promise.all(files.map(function(file){
+    return compressImageFile(file).then(function(base64){
+      return {
+        base64: base64,
+        mimeType: 'image/jpeg',
+        filename: file.name.replace(/\.[^.]+$/, '') + '.jpg'
+      };
+    });
+  })).then(function(images){
+    return fetch(GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'uploadPhotos',
+        payload: { token: token, kind: kind, images: images }
+      })
+    });
+  }).catch(function(err){
+    console.error('写真アップロード失敗:', err);
+  });
+}
+
+document.getElementById('f').addEventListener('submit', async function(e){
+  e.preventDefault();
+  // 連打防止：押した瞬間にボタンを無効化して「送信中...」表示にする
+  const submitBtn = document.getElementById('submit-btn');
+  if (submitBtn) {
+    if (submitBtn.disabled) return; // 既に送信処理中なら何もしない
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '送信中...<span class="loading-bar"></span>';
+    submitBtn.classList.add('is-loading');
+    submitBtn.style.opacity = '0.85';
+    submitBtn.style.cursor = 'not-allowed';
+  }
+  try {
+
+  const get = id => document.getElementById(id)?.value || '';
+  const radio = name => document.querySelector(`input[name="${name}"]:checked`)?.value || '';
+  const radioLabel = name => document.querySelector(`input[name="${name}"]:checked`)?.parentElement?.textContent?.trim() || '';
+  const checks = name => Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(el=>el.parentElement.textContent.trim());
+  const planMap={'baby':'ベビー・キッズ','maternity':'マタニティー','adult':'オトナ','753':'七五三','pet_birthday':'ペットのバースデー','pet_welcome':'ペットのお迎え記念日','pet_other':'その他ペットの記念','other':'その他'};
+  const planVals = Array.from(document.querySelectorAll('input[name="plan"]:checked')).map(el=>el.value);
+  const planLabels = planVals.map(v=>planMap[v]).filter(Boolean);
+  const babyTypes = checks('baby_type').join('、');
+  const adultTypes = checks('adult_type').join('、');
+  let plan = planLabels.join('、');
+  if(planVals.includes('baby') && babyTypes) plan += ` / ${babyTypes}`;
+  if(planVals.includes('adult') && adultTypes) plan += ` / ${adultTypes}`;
+  const adults = parseInt(document.getElementById('cnt-adult')?.value||0);
+  const children = parseInt(document.getElementById('cnt-child')?.value||0);
+  const pets = parseInt(document.getElementById('cnt-pet')?.value||0);
+
+  // Build members array
+  const members = [];
+  for(let i=0;i<adults-1;i++){
+    members.push({type:'family',name:get(`fam_name_${i}`),kana:get(`fam_kana_${i}`)});
+  }
+  for(let i=0;i<children;i++){
+    members.push({type:'child',name:get(`kid_name_${i}`),kana:get(`kid_kana_${i}`),dob:get(`dob_kid_${i}`),age:get(`age_kid_${i}`),sex:get(`kid_sex_${i}`)});
+  }
+  for(let i=0;i<pets;i++){
+    const ptype=radio(`pet_type_${i}`)==='dog'?'犬':radio(`pet_type_${i}`)==='cat'?'猫':get(`pet_other_txt_${i}`)||'その他';
+    members.push({type:'pet',name:get(`pet_name_${i}`),breed:get(`pet_breed_${i}`),ptype:ptype,dob:get(`dob_pet_${i}`),age:get(`age_pet_${i}`),sex:get(`pet_sex_${i}`)});
+  }
+
+  const params = new URLSearchParams(location.search);
+  const response = {
+    _token: params.get('token') || (get('booking_date').replace(/-/g,'')+'_'+get('mei')+'_'+get('sei')),
+    _submitted_at: new Date().toISOString(),
+    sei: get('sei'), mei: get('mei'),
+    sei_kana: get('sei_kana'), mei_kana: get('mei_kana'),
+    tel: document.querySelector('input[type=tel]')?.value || '',
+    address: `〒${get('postal_code')} ${get('prefecture')}${get('city_town')}${get('address_detail')}`,
+    date: get('booking_date'),
+    time: document.getElementById('booking_time')?.value || '',
+    plan: plan,
+    plan_other_detail: getPlanOtherDetail(),
+    adults, children, pets,
+    members,
+    sns_ok: radio('sns_ok'),
+    visit_count: radio('visit_count'),
+    source: checks('source'),
+    influencer: get('influencer-input'),
+    source_other: get('source-other-input'),
+    flower: radio('flower')==='yes'?'希望する':'希望しない',
+    flower_type: radioLabel('flower_type').replace(/\s*¥[\d,，]+.*$/,'').trim(),
+    flower_mood: radioLabel('flower_mood'),
+    flower_memo: document.querySelector('#page3 textarea')?.value||'',
+    photos_person: storedFiles[1]?.length||0,
+    photos_outfit: storedFiles[2]?.length||0,
+    rental: radio('rental')==='yes'?'利用する':'利用しない',
+    rental_costumes: [...selectedCostumes].map(id=>getAllCostumes().find(c=>c.id===id)?.name).filter(Boolean),
+    memo: get('memo-field'),
+  };
+
+  // ===== GASへ送信（スプレッドシート保存）=====
+  let alreadySubmitted = false;
+  try {
+    const result = await submitToGAS(response);
+    if (result && result.success === false && result.alreadySubmitted) {
+      alreadySubmitted = true;
+    } else {
+      await uploadPhotosToGAS(response._token, 1, 'person');
+      await uploadPhotosToGAS(response._token, 2, 'outfit');
+    }
+  } catch(err) {
+    console.error('GAS送信処理でエラー:', err);
+  }
+
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const doneEl = document.getElementById('page-done');
+  if (alreadySubmitted) {
+    const titleEl = doneEl.querySelector('.done-title');
+    const msgEl = doneEl.querySelector('.done-msg');
+    if (titleEl) titleEl.textContent = 'このURLは既に回答済みです';
+    if (msgEl) msgEl.innerHTML = '内容の変更が必要な場合は、担当者までご連絡ください。';
+  }
+  doneEl.classList.add('active');
+  document.getElementById('progress-wrap').style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+  } catch(submitErr) {
+    console.error('フォーム送信処理でエラーが発生しました:', submitErr);
+    // エラーが起きても完了画面は表示する（ユーザー体験を優先）
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page-done').classList.add('active');
+    document.getElementById('progress-wrap').style.display='none';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+});
+</script>
+</body>
+</html>
