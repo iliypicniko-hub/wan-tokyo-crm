@@ -972,7 +972,7 @@ function renderMembers(){
     for(let i=0;i<otherAdults;i++){
       html+=`<div class="member-card"><div class="member-card-title">ご家族 ${i+1}</div>
         <div class="row2 name-kana-pair">
-          <div class="field"><label>お名前</label><input type="text" id="fam_name_${i}" placeholder="山田 太郎" autocomplete="off"></div>
+          <div class="field"><label>お名前</label><input type="text" id="fam_nm_${i}" placeholder="山田 太郎" autocomplete="off"></div>
           <div class="field"><label>ふりがな</label><input type="text" id="fam_kana_${i}" placeholder="やまだ たろう" autocomplete="off"></div>
         </div></div>`;
     }
@@ -984,7 +984,7 @@ function renderMembers(){
       const ageId=`age_kid_${i}`,dobId=`dob_kid_${i}`,hintsId=`hints_kid_${i}`;
       html+=`<div class="member-card"><div class="member-card-title">${lbl}</div>
         <div class="row2 name-kana-pair">
-          <div class="field"><label>お名前</label><input type="text" id="kid_name_${i}" placeholder="山田 さくら" autocomplete="off"></div>
+          <div class="field"><label>お名前</label><input type="text" id="kid_nm_${i}" placeholder="山田 さくら" autocomplete="off"></div>
           <div class="field"><label>ふりがな</label><input type="text" id="kid_kana_${i}" placeholder="やまだ さくら" autocomplete="off"></div>
         </div>
         <div class="row3 dob-age-sex-row">
@@ -1005,7 +1005,7 @@ function renderMembers(){
           <label class="chip"><input type="radio" name="pet_type_${i}" value="other" onchange="togglePetOther(${i});saveMember('pet_type_${i}','other')" autocomplete="off"> その他</label>
         </div><div id="pet-other-${i}" style="display:none;margin-top:0.5rem;"><input type="text" id="pet_other_txt_${i}" placeholder="動物名を入力" autocomplete="off"></div></div>
         <div class="row2 name-kana-pair">
-          <div class="field"><label>お名前</label><input type="text" id="pet_name_${i}" placeholder="ポチ" autocomplete="off"></div>
+          <div class="field"><label>お名前</label><input type="text" id="pet_nm_${i}" placeholder="ポチ" autocomplete="off"></div>
           <div class="field"><label>犬種・猫種</label><input type="text" id="pet_breed_${i}" autocomplete="off" placeholder="トイプードル"></div>
         </div>
         <div class="row3 dob-age-sex-row">
@@ -1017,8 +1017,8 @@ function renderMembers(){
   }
   sec.innerHTML=html;
   // Restore saved values for all keyed inputs
-  ['fam_name_','fam_kana_','kid_name_','kid_kana_','dob_kid_','age_kid_','kid_sex_',
-   'pet_name_','pet_breed_','dob_pet_','age_pet_','pet_sex_','pet_other_txt_'].forEach(prefix=>{
+  ['fam_nm_','fam_kana_','kid_nm_','kid_kana_','dob_kid_','age_kid_','kid_sex_',
+   'pet_nm_','pet_breed_','dob_pet_','age_pet_','pet_sex_','pet_other_txt_'].forEach(prefix=>{
     for(let i=0;i<20;i++){
       const el=document.getElementById(prefix+i);
       if(el&&getMember(prefix+i)) el.value=getMember(prefix+i);
@@ -1285,14 +1285,14 @@ function goToConfirm(){
 
   // 代表者以外のご家族
   for(let i=0;i<adults-1;i++){
-    const name=get(`fam_name_${i}`)||'—';
+    const name=get(`fam_nm_${i}`)||'—';
     const kana=get(`fam_kana_${i}`)||'—';
     rows.push([`ご家族 ${i+1}`, `${name}（${kana}）`]);
   }
 
   // お子さま
   for(let i=0;i<children;i++){
-    const name=get(`kid_name_${i}`)||'—';
+    const name=get(`kid_nm_${i}`)||'—';
     const kana=get(`kid_kana_${i}`)||'—';
     const dob=get(`dob_kid_${i}`)||'—';
     const age=get(`age_kid_${i}`)||'—';
@@ -1302,7 +1302,7 @@ function goToConfirm(){
 
   // ペット
   for(let i=0;i<pets;i++){
-    const name=get(`pet_name_${i}`)||'—';
+    const name=get(`pet_nm_${i}`)||'—';
     const breed=get(`pet_breed_${i}`);
     const type=radio(`pet_type_${i}`)==='dog'?'犬':radio(`pet_type_${i}`)==='cat'?'猫':get(`pet_other_txt_${i}`)||'その他';
     const dob=get(`dob_pet_${i}`);
@@ -1463,14 +1463,14 @@ document.getElementById('f').addEventListener('submit', async function(e){
   // Build members array
   const members = [];
   for(let i=0;i<adults-1;i++){
-    members.push({type:'family',name:get(`fam_name_${i}`),kana:get(`fam_kana_${i}`)});
+    members.push({type:'family',name:get(`fam_nm_${i}`),kana:get(`fam_kana_${i}`)});
   }
   for(let i=0;i<children;i++){
-    members.push({type:'child',name:get(`kid_name_${i}`),kana:get(`kid_kana_${i}`),dob:get(`dob_kid_${i}`),age:get(`age_kid_${i}`),sex:get(`kid_sex_${i}`)});
+    members.push({type:'child',name:get(`kid_nm_${i}`),kana:get(`kid_kana_${i}`),dob:get(`dob_kid_${i}`),age:get(`age_kid_${i}`),sex:get(`kid_sex_${i}`)});
   }
   for(let i=0;i<pets;i++){
     const ptype=radio(`pet_type_${i}`)==='dog'?'犬':radio(`pet_type_${i}`)==='cat'?'猫':get(`pet_other_txt_${i}`)||'その他';
-    members.push({type:'pet',name:get(`pet_name_${i}`),breed:get(`pet_breed_${i}`),ptype:ptype,dob:get(`dob_pet_${i}`),age:get(`age_pet_${i}`),sex:get(`pet_sex_${i}`)});
+    members.push({type:'pet',name:get(`pet_nm_${i}`),breed:get(`pet_breed_${i}`),ptype:ptype,dob:get(`dob_pet_${i}`),age:get(`age_pet_${i}`),sex:get(`pet_sex_${i}`)});
   }
 
   const params = new URLSearchParams(location.search);
