@@ -242,52 +242,27 @@ textarea{min-height:160px;resize:vertical;line-height:1.6;}
     </div>
   </div>
 
-  <div class="sec-label">撮影内容</div>
-  <div class="field">
-    <label><span class="note-txt" style="margin-left:0;">複数可・料金には影響しません</span></label>
+  <div class="sec-label" id="content-sec-label">撮影内容</div>
+  <div class="field" id="content-field">
+    <label id="content-note-label"><span class="note-txt" style="margin-left:0;">複数可</span></label>
     <div class="chips">
       <label class="chip"><input type="checkbox" name="plan" value="pet_birthday" autocomplete="off"> ペットのバースデー</label>
       <label class="chip"><input type="checkbox" name="plan" value="pet_welcome" autocomplete="off"> ペットのお迎え記念日</label>
-      <label class="chip"><input type="checkbox" name="plan" value="pet_other" autocomplete="off"> その他ペットの記念</label>
-      <label class="chip"><input type="checkbox" name="plan" value="baby" autocomplete="off"> ベビー・キッズ</label>
-      <label class="chip"><input type="checkbox" name="plan" value="maternity" autocomplete="off"> マタニティー</label>
-      <label class="chip"><input type="checkbox" name="plan" value="adult" autocomplete="off"> オトナ</label>
+      <label class="chip"><input type="checkbox" name="plan" value="wedding_anniv" autocomplete="off"> 結婚記念日</label>
+      <label class="chip"><input type="checkbox" name="plan" value="couple" autocomplete="off"> カップル撮影</label>
+      <label class="chip"><input type="checkbox" name="plan" value="baby_100" autocomplete="off"> 100日記念</label>
+      <label class="chip"><input type="checkbox" name="plan" value="baby_half" autocomplete="off"> ハーフバースデー</label>
+      <label class="chip"><input type="checkbox" name="plan" value="baby_1st" autocomplete="off"> 1stバースデー</label>
+      <label class="chip"><input type="checkbox" name="plan" value="baby_2nd" autocomplete="off"> 2ndバースデー</label>
+      <label class="chip"><input type="checkbox" name="plan" value="baby_3plus" autocomplete="off"> 3歳以上バースデー</label>
+      <label class="chip"><input type="checkbox" name="plan" value="baby_nyuen" autocomplete="off"> 入園・入学記念</label>
+      <label class="chip"><input type="checkbox" name="plan" value="baby_hansei" autocomplete="off"> 1/2成人式</label>
       <label class="chip"><input type="checkbox" name="plan" value="753" autocomplete="off"> 七五三</label>
       <label class="chip"><input type="checkbox" name="plan" value="other" autocomplete="off"> その他</label>
     </div>
-    <div id="sub-baby" class="sub-box" style="display:none;">
-      <div class="sub-box-label">撮影プランの詳細を教えてください</div>
-      <div class="chips">
-        <label class="chip"><input type="checkbox" name="baby_type" autocomplete="off"> 100日記念</label>
-        <label class="chip"><input type="checkbox" name="baby_type" autocomplete="off"> ハーフバースデー</label>
-        <label class="chip"><input type="checkbox" name="baby_type" autocomplete="off"> 1stバースデー</label>
-        <label class="chip"><input type="checkbox" name="baby_type" autocomplete="off"> 2ndバースデー</label>
-        <label class="chip"><input type="checkbox" name="baby_type" autocomplete="off"> 3歳以上バースデー</label>
-        <label class="chip"><input type="checkbox" name="baby_type" autocomplete="off"> 入園・入学記念</label>
-        <label class="chip"><input type="checkbox" name="baby_type" autocomplete="off"> 1/2成人式</label>
-        <label class="chip"><input type="checkbox" name="baby_type" id="baby_type_other" onchange="toggleOtherDetail('baby_type_other','baby-type-other-detail')" autocomplete="off"> その他</label>
-      </div>
-      <div id="baby-type-other-detail" class="sub-box" style="display:none;margin-top:0.6rem;">
-        <div class="sub-box-label">「その他」の内容を教えてください<span class="note-txt" style="margin-left:6px;">任意</span></div>
-        <input type="text" id="baby-type-other-input" placeholder="ご自由にお書きください" autocomplete="off">
-      </div>
-    </div>
-    <div id="sub-adult" class="sub-box" style="display:none;">
-      <div class="sub-box-label">撮影プランの詳細を教えてください</div>
-      <div class="chips">
-        <label class="chip"><input type="checkbox" name="adult_type" autocomplete="off"> 結婚記念日</label>
-        <label class="chip"><input type="checkbox" name="adult_type" autocomplete="off"> カップル撮影</label>
-        <label class="chip"><input type="checkbox" name="adult_type" autocomplete="off"> 成人式</label>
-        <label class="chip"><input type="checkbox" name="adult_type" id="adult_type_other" onchange="toggleOtherDetail('adult_type_other','adult-type-other-detail')" autocomplete="off"> その他</label>
-      </div>
-      <div id="adult-type-other-detail" class="sub-box" style="display:none;margin-top:0.6rem;">
-        <div class="sub-box-label">「その他」の内容を教えてください<span class="note-txt" style="margin-left:6px;">任意</span></div>
-        <input type="text" id="adult-type-other-input" placeholder="ご自由にお書きください" autocomplete="off">
-      </div>
-    </div>
-    <div id="sub-pet-other" class="sub-box" style="display:none;">
-      <div class="sub-box-label">内容・理由を教えてください<span class="note-txt" style="margin-left:6px;">任意</span></div>
-      <input type="text" id="pet-other-input" placeholder="ご自由にお書きください" autocomplete="off">
+    <div id="content-freeform" class="sub-box" style="display:none;">
+      <div class="sub-box-label">撮影内容を教えてください<span class="note-txt" style="margin-left:6px;">任意</span></div>
+      <input type="text" id="content-freeform-input" placeholder="ご自由にお書きください" autocomplete="off">
     </div>
     <div id="sub-other" class="sub-box" style="display:none;">
       <div class="sub-box-label">「その他」の内容を教えてください<span class="note-txt" style="margin-left:6px;">任意</span></div>
@@ -579,19 +554,55 @@ const COSTUME_GAS_URL = 'https://script.google.com/macros/s/AKfycbxJzArnwbYBLJ8r
 
 // 「撮影プラン」（料金プラン）の選択に応じて、「撮影内容」チップの選択肢を絞り込む
 const PRICING_PLAN_CONTENT_MAP_ = {
-  anniversary: ['pet_birthday','pet_welcome','pet_other','adult'],
-  maternity: ['maternity'],
-  kids: ['baby','753'],
+  anniversary: ['pet_birthday','pet_welcome','wedding_anniv','couple'],
+  maternity: [],
+  kids: ['baby_100','baby_half','baby_1st','baby_2nd','baby_3plus','baby_nyuen','baby_hansei','753'],
   other: []
 };
 function updatePlanContentVisibility(){
   const pricingPlan=document.querySelector('input[name="pricing_plan"]:checked')?.value||'';
+  const secLabel=document.getElementById('content-sec-label');
+  const contentField=document.getElementById('content-field');
+  const chipsWrap=contentField.querySelector('.chips');
+  const freeform=document.getElementById('content-freeform');
+  const noteLabel=document.getElementById('content-note-label');
+  if(!pricingPlan){
+    // 撮影プラン未選択の間は「撮影内容」セクション自体を隠す
+    secLabel.style.display='none';
+    contentField.style.display='none';
+    return;
+  }
+  if(pricingPlan==='maternity'){
+    // マタニティフォトは撮影内容を聞かない（送信時に自動で「マタニティ」を設定）
+    secLabel.style.display='none';
+    contentField.style.display='none';
+    freeform.style.display='none';
+    document.querySelectorAll('input[name="plan"]').forEach(function(el){
+      if(el.checked){el.checked=false;el.dispatchEvent(new Event('change'));}
+    });
+    return;
+  }
+  secLabel.style.display='';
+  contentField.style.display='';
+  if(pricingPlan==='other'){
+    // 撮影プラン「その他」の場合はチップを出さず、自由記入欄だけ表示
+    noteLabel.style.display='none';
+    chipsWrap.style.display='none';
+    freeform.style.display='block';
+    document.querySelectorAll('input[name="plan"]').forEach(function(el){
+      if(el.checked){el.checked=false;el.dispatchEvent(new Event('change'));}
+    });
+    return;
+  }
+  noteLabel.style.display='';
+  chipsWrap.style.display='';
+  freeform.style.display='none';
   const visible=new Set(PRICING_PLAN_CONTENT_MAP_[pricingPlan]||[]);
-  visible.add('other'); // 「その他」は常にどのプランでも選べる
+  visible.add('other');
   document.querySelectorAll('input[name="plan"]').forEach(function(el){
     const chipEl=el.closest('.chip');
     if(!chipEl) return;
-    const show=!pricingPlan || visible.has(el.value);
+    const show=visible.has(el.value);
     chipEl.style.display=show?'':'none';
     if(!show && el.checked){
       el.checked=false;
@@ -606,13 +617,7 @@ updatePlanContentVisibility();
 
 document.querySelectorAll('input[name="plan"]').forEach(function(r){
   r.addEventListener('change',function(){
-    const babyChecked=document.querySelector('input[name="plan"][value="baby"]').checked;
-    const adultChecked=document.querySelector('input[name="plan"][value="adult"]').checked;
-    const petOtherChecked=document.querySelector('input[name="plan"][value="pet_other"]').checked;
     const otherChecked=document.querySelector('input[name="plan"][value="other"]').checked;
-    document.getElementById('sub-baby').style.display=babyChecked?'block':'none';
-    document.getElementById('sub-adult').style.display=adultChecked?'block':'none';
-    document.getElementById('sub-pet-other').style.display=petOtherChecked?'block':'none';
     document.getElementById('sub-other').style.display=otherChecked?'block':'none';
   });
 });
@@ -630,18 +635,9 @@ function toggleOtherDetail(checkboxId, detailId){
   const box=document.getElementById(detailId);
   if(box) box.style.display=checked?'block':'none';
 }
-// 各撮影プランの「その他」で自由記述された内容をまとめて1つの文字列にする
+// 各撮影内容の「その他」で自由記述された内容をまとめて1つの文字列にする
 function getPlanOtherDetail(){
   const parts=[];
-  const babyOther=document.getElementById('baby_type_other')?.checked;
-  const babyOtherTxt=document.getElementById('baby-type-other-input')?.value?.trim();
-  if(babyOther && babyOtherTxt) parts.push(`ベビー・キッズ：${babyOtherTxt}`);
-  const adultOther=document.getElementById('adult_type_other')?.checked;
-  const adultOtherTxt=document.getElementById('adult-type-other-input')?.value?.trim();
-  if(adultOther && adultOtherTxt) parts.push(`オトナ：${adultOtherTxt}`);
-  const petOtherChecked=document.querySelector('input[name="plan"][value="pet_other"]')?.checked;
-  const petOtherTxt=document.getElementById('pet-other-input')?.value?.trim();
-  if(petOtherChecked && petOtherTxt) parts.push(`その他ペットの記念：${petOtherTxt}`);
   const otherChecked=document.querySelector('input[name="plan"][value="other"]')?.checked;
   const otherTxt=document.getElementById('other-type-other-input')?.value?.trim();
   if(otherChecked && otherTxt) parts.push(`その他：${otherTxt}`);
@@ -765,8 +761,11 @@ function validatePage(pageId){
       const e=document.querySelector('input[name="pricing_plan"]').closest('.field').querySelector('.v-err-chips');
       if(e)e.remove();
     }
-    // Plan (撮影内容)
-    if(!document.querySelector('input[name="plan"]:checked')){
+    // Plan (撮影内容)：マタニティフォト／撮影プランその他の場合は聞かないのでチェック不要
+    const pricingPlanVal = document.querySelector('input[name="pricing_plan"]:checked')?.value;
+    const isMaternity = pricingPlanVal==='maternity';
+    const isOtherPricingPlan = pricingPlanVal==='other';
+    if(!isMaternity && !isOtherPricingPlan && !document.querySelector('input[name="plan"]:checked')){
       const wrap=document.querySelector('input[name="plan"]').closest('.field');
       let err=wrap.querySelector('.v-err-chips');
       if(!err){err=document.createElement('p');err.className='v-err-chips';err.style.cssText='font-size:11px;color:#c0392b;margin-top:6px;';wrap.appendChild(err);}
@@ -1290,15 +1289,17 @@ function goToConfirm(){
   const checks = name => Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(el=>el.parentElement.textContent.trim()).join('、') || '—';
 
   const pricingPlanMap={'anniversary':'わんこのアニバーサリー','maternity':'わんことマタニティフォト','kids':'わんことお子さまフォト','other':'その他'};
-  const pricingPlanLabel = pricingPlanMap[radio('pricing_plan')] || '—';
-  const planMap={'baby':'ベビー・キッズ','maternity':'マタニティー','adult':'オトナ','753':'七五三','pet_birthday':'ペットのバースデー','pet_welcome':'ペットのお迎え記念日','pet_other':'その他ペットの記念','other':'その他'};
+  const pricingPlanVal = radio('pricing_plan');
+  const pricingPlanLabel = pricingPlanMap[pricingPlanVal] || '—';
+  const planMap={'pet_birthday':'ペットのバースデー','pet_welcome':'ペットのお迎え記念日','wedding_anniv':'結婚記念日','couple':'カップル撮影','baby_100':'100日記念','baby_half':'ハーフバースデー','baby_1st':'1stバースデー','baby_2nd':'2ndバースデー','baby_3plus':'3歳以上バースデー','baby_nyuen':'入園・入学記念','baby_hansei':'1/2成人式','753':'七五三','other':'その他'};
   const planVals = Array.from(document.querySelectorAll('input[name="plan"]:checked')).map(el=>el.value);
-  const planLabels = planVals.map(v=>planMap[v]).filter(Boolean);
-  const babyTypes = checks('baby_type');
-  const adultTypes = checks('adult_type');
-  let planStr = planLabels.join('、') || '—';
-  if(planVals.includes('baby') && babyTypes!=='—') planStr += ` / ${babyTypes}`;
-  if(planVals.includes('adult') && adultTypes!=='—') planStr += ` / ${adultTypes}`;
+  const otherFreeTxt = document.getElementById('other-type-other-input')?.value?.trim() || '';
+  const planLabels = planVals.map(v => v==='other' ? (otherFreeTxt || 'その他') : planMap[v]).filter(Boolean);
+  const contentFreeform = document.getElementById('content-freeform-input')?.value?.trim() || '';
+  let planStr;
+  if(pricingPlanVal==='maternity') planStr = 'マタニティ';
+  else if(pricingPlanVal==='other') planStr = contentFreeform || '—';
+  else planStr = planLabels.join('、') || '—';
   const flowerYes = radio('flower')==='yes';
   const rentalYes = radio('rental')==='yes';
 
@@ -1306,7 +1307,6 @@ function goToConfirm(){
   const children = parseInt(document.getElementById('cnt-child')?.value||0);
   const pets = parseInt(document.getElementById('cnt-pet')?.value||0);
 
-  const planOtherDetail=getPlanOtherDetail();
   let rows = [
     ['代表者', `${get('sei')} ${get('mei')}（${get('sei_kana')} ${get('mei_kana')}）`],
     ['電話番号', document.querySelector('input[type=tel]')?.value||'—'],
@@ -1315,7 +1315,6 @@ function goToConfirm(){
     ...(document.getElementById('booking_time')?.value ? [['撮影時間', document.getElementById('booking_time').value]] : []),
     ['撮影プラン', pricingPlanLabel],
     ['撮影内容', planStr],
-    ...(planOtherDetail ? [['内容「その他」の内容', planOtherDetail]] : []),
     ['来店人数', [adults>0?`大人 ${adults}名`:'', children>0?`こども ${children}名`:'', pets>0?`ペット ${pets}匹`:''].filter(Boolean).join('　')],
     ['SNS掲載可否', radio('sns_ok')||'—'],
     ['ご来店回数', radio('visit_count')||'—'],
@@ -1499,15 +1498,17 @@ document.getElementById('f').addEventListener('submit', async function(e){
   const radioLabel = name => document.querySelector(`input[name="${name}"]:checked`)?.parentElement?.textContent?.trim() || '';
   const checks = name => Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(el=>el.parentElement.textContent.trim());
   const pricingPlanMap={'anniversary':'わんこのアニバーサリー','maternity':'わんことマタニティフォト','kids':'わんことお子さまフォト','other':'その他'};
-  const pricingPlan = pricingPlanMap[radio('pricing_plan')] || '';
-  const planMap={'baby':'ベビー・キッズ','maternity':'マタニティー','adult':'オトナ','753':'七五三','pet_birthday':'ペットのバースデー','pet_welcome':'ペットのお迎え記念日','pet_other':'その他ペットの記念','other':'その他'};
+  const pricingPlanVal = radio('pricing_plan');
+  const pricingPlan = pricingPlanMap[pricingPlanVal] || '';
+  const planMap={'pet_birthday':'ペットのバースデー','pet_welcome':'ペットのお迎え記念日','wedding_anniv':'結婚記念日','couple':'カップル撮影','baby_100':'100日記念','baby_half':'ハーフバースデー','baby_1st':'1stバースデー','baby_2nd':'2ndバースデー','baby_3plus':'3歳以上バースデー','baby_nyuen':'入園・入学記念','baby_hansei':'1/2成人式','753':'七五三','other':'その他'};
   const planVals = Array.from(document.querySelectorAll('input[name="plan"]:checked')).map(el=>el.value);
-  const planLabels = planVals.map(v=>planMap[v]).filter(Boolean);
-  const babyTypes = checks('baby_type').join('、');
-  const adultTypes = checks('adult_type').join('、');
-  let plan = planLabels.join('、');
-  if(planVals.includes('baby') && babyTypes) plan += ` / ${babyTypes}`;
-  if(planVals.includes('adult') && adultTypes) plan += ` / ${adultTypes}`;
+  const otherFreeTxt = document.getElementById('other-type-other-input')?.value?.trim() || '';
+  const planLabels = planVals.map(v => v==='other' ? (otherFreeTxt || 'その他') : planMap[v]).filter(Boolean);
+  const contentFreeform = document.getElementById('content-freeform-input')?.value?.trim() || '';
+  let plan;
+  if(pricingPlanVal==='maternity') plan = 'マタニティ';
+  else if(pricingPlanVal==='other') plan = contentFreeform;
+  else plan = planLabels.join('、');
   const adults = parseInt(document.getElementById('cnt-adult')?.value||0);
   const children = parseInt(document.getElementById('cnt-child')?.value||0);
   const pets = parseInt(document.getElementById('cnt-pet')?.value||0);
