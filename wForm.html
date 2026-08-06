@@ -234,7 +234,18 @@ textarea{min-height:160px;resize:vertical;line-height:1.6;}
 
   <div class="sec-label">撮影プラン</div>
   <div class="field">
-    <label><span class="note-txt" style="margin-left:0;">複数可</span></label>
+    <div class="chips">
+      <label class="chip"><input type="radio" name="pricing_plan" value="anniversary" autocomplete="off"> わんこのアニバーサリー<span class="note-txt" style="margin-left:6px;">¥44,000〜</span></label>
+      <label class="chip"><input type="radio" name="pricing_plan" value="maternity" autocomplete="off"> わんことマタニティフォト<span class="note-txt" style="margin-left:6px;">¥55,000〜</span></label>
+      <label class="chip"><input type="radio" name="pricing_plan" value="kids" autocomplete="off"> わんことお子さまフォト<span class="note-txt" style="margin-left:6px;">¥55,000〜</span></label>
+      <label class="chip"><input type="radio" name="pricing_plan" value="other" autocomplete="off"> その他<span class="note-txt" style="margin-left:6px;">¥44,000〜</span></label>
+    </div>
+    <p class="note-txt" style="margin-top:6px;margin-left:0;">※土日祝は+¥11,000</p>
+  </div>
+
+  <div class="sec-label">撮影内容</div>
+  <div class="field">
+    <label><span class="note-txt" style="margin-left:0;">複数可・料金には影響しません</span></label>
     <div class="chips">
       <label class="chip"><input type="checkbox" name="plan" value="pet_birthday" autocomplete="off"> ペットのバースデー</label>
       <label class="chip"><input type="checkbox" name="plan" value="pet_welcome" autocomplete="off"> ペットのお迎え記念日</label>
@@ -567,6 +578,33 @@ const COSTUME_GAS_URL = 'https://script.google.com/macros/s/AKfycbxJzArnwbYBLJ8r
   }
 })();
 
+// 「撮影プラン」（料金プラン）の選択に応じて、「撮影内容」チップの選択肢を絞り込む
+const PRICING_PLAN_CONTENT_MAP_ = {
+  anniversary: ['pet_birthday','pet_welcome','pet_other','adult'],
+  maternity: ['maternity'],
+  kids: ['baby','753'],
+  other: []
+};
+function updatePlanContentVisibility(){
+  const pricingPlan=document.querySelector('input[name="pricing_plan"]:checked')?.value||'';
+  const visible=new Set(PRICING_PLAN_CONTENT_MAP_[pricingPlan]||[]);
+  visible.add('other'); // 「その他」は常にどのプランでも選べる
+  document.querySelectorAll('input[name="plan"]').forEach(function(el){
+    const chipEl=el.closest('.chip');
+    if(!chipEl) return;
+    const show=!pricingPlan || visible.has(el.value);
+    chipEl.style.display=show?'':'none';
+    if(!show && el.checked){
+      el.checked=false;
+      el.dispatchEvent(new Event('change'));
+    }
+  });
+}
+document.querySelectorAll('input[name="pricing_plan"]').forEach(function(r){
+  r.addEventListener('change',updatePlanContentVisibility);
+});
+updatePlanContentVisibility();
+
 document.querySelectorAll('input[name="plan"]').forEach(function(r){
   r.addEventListener('change',function(){
     const babyChecked=document.querySelector('input[name="plan"][value="baby"]').checked;
@@ -718,12 +756,22 @@ function validatePage(pageId){
     // Date
     const dt=document.getElementById('booking_date');
     if(!dt.value){showError(dt,'ご予約日を入力してください');ok=false;}else clearError(dt);
-    // Plan
+    // Pricing plan
+    if(!document.querySelector('input[name="pricing_plan"]:checked')){
+      const wrap=document.querySelector('input[name="pricing_plan"]').closest('.field');
+      let err=wrap.querySelector('.v-err-chips');
+      if(!err){err=document.createElement('p');err.className='v-err-chips';err.style.cssText='font-size:11px;color:#c0392b;margin-top:6px;';wrap.appendChild(err);}
+      err.textContent='撮影プランを選択してください';ok=false;
+    } else {
+      const e=document.querySelector('input[name="pricing_plan"]').closest('.field').querySelector('.v-err-chips');
+      if(e)e.remove();
+    }
+    // Plan (撮影内容)
     if(!document.querySelector('input[name="plan"]:checked')){
       const wrap=document.querySelector('input[name="plan"]').closest('.field');
       let err=wrap.querySelector('.v-err-chips');
       if(!err){err=document.createElement('p');err.className='v-err-chips';err.style.cssText='font-size:11px;color:#c0392b;margin-top:6px;';wrap.appendChild(err);}
-      err.textContent='撮影プランを選択してください';ok=false;
+      err.textContent='撮影内容を選択してください';ok=false;
     } else {
       const e=document.querySelector('input[name="plan"]').closest('.field').querySelector('.v-err-chips');
       if(e)e.remove();
@@ -1242,6 +1290,8 @@ function goToConfirm(){
   const radioLabel = name => document.querySelector(`input[name="${name}"]:checked`)?.parentElement?.textContent?.trim() || '—';
   const checks = name => Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(el=>el.parentElement.textContent.trim()).join('、') || '—';
 
+  const pricingPlanMap={'anniversary':'わんこのアニバーサリー','maternity':'わんことマタニティフォト','kids':'わんことお子さまフォト','other':'その他'};
+  const pricingPlanLabel = pricingPlanMap[radio('pricing_plan')] || '—';
   const planMap={'baby':'ベビー・キッズ','maternity':'マタニティー','adult':'オトナ','753':'七五三','pet_birthday':'ペットのバースデー','pet_welcome':'ペットのお迎え記念日','pet_other':'その他ペットの記念','other':'その他'};
   const planVals = Array.from(document.querySelectorAll('input[name="plan"]:checked')).map(el=>el.value);
   const planLabels = planVals.map(v=>planMap[v]).filter(Boolean);
@@ -1264,8 +1314,9 @@ function goToConfirm(){
     ['ご住所', get('postal_code')&&get('prefecture')&&get('city_town')&&get('address_detail') ? `〒${get('postal_code')} ${get('prefecture')}${get('city_town')}${get('address_detail')}` : '—'],
     ['ご予約日', get('booking_date')||'—'],
     ...(document.getElementById('booking_time')?.value ? [['撮影時間', document.getElementById('booking_time').value]] : []),
-    ['撮影プラン', planStr],
-    ...(planOtherDetail ? [['プラン「その他」の内容', planOtherDetail]] : []),
+    ['撮影プラン', pricingPlanLabel],
+    ['撮影内容', planStr],
+    ...(planOtherDetail ? [['内容「その他」の内容', planOtherDetail]] : []),
     ['来店人数', [adults>0?`大人 ${adults}名`:'', children>0?`こども ${children}名`:'', pets>0?`ペット ${pets}匹`:''].filter(Boolean).join('　')],
     ['SNS掲載可否', radio('sns_ok')||'—'],
     ['ご来店回数', radio('visit_count')||'—'],
@@ -1448,6 +1499,8 @@ document.getElementById('f').addEventListener('submit', async function(e){
   const radio = name => document.querySelector(`input[name="${name}"]:checked`)?.value || '';
   const radioLabel = name => document.querySelector(`input[name="${name}"]:checked`)?.parentElement?.textContent?.trim() || '';
   const checks = name => Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(el=>el.parentElement.textContent.trim());
+  const pricingPlanMap={'anniversary':'わんこのアニバーサリー','maternity':'わんことマタニティフォト','kids':'わんことお子さまフォト','other':'その他'};
+  const pricingPlan = pricingPlanMap[radio('pricing_plan')] || '';
   const planMap={'baby':'ベビー・キッズ','maternity':'マタニティー','adult':'オトナ','753':'七五三','pet_birthday':'ペットのバースデー','pet_welcome':'ペットのお迎え記念日','pet_other':'その他ペットの記念','other':'その他'};
   const planVals = Array.from(document.querySelectorAll('input[name="plan"]:checked')).map(el=>el.value);
   const planLabels = planVals.map(v=>planMap[v]).filter(Boolean);
@@ -1483,6 +1536,7 @@ document.getElementById('f').addEventListener('submit', async function(e){
     address: `〒${get('postal_code')} ${get('prefecture')}${get('city_town')}${get('address_detail')}`,
     date: get('booking_date'),
     time: document.getElementById('booking_time')?.value || '',
+    pricing_plan: pricingPlan,
     plan: plan,
     plan_other_detail: getPlanOtherDetail(),
     adults, children, pets,
